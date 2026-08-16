@@ -24,7 +24,6 @@ public abstract class PumpBlockEntityMixin extends KineticBlockEntity {
     @Inject(method = "onSpeedChanged", at = @At("TAIL"))
     private void createPneumatics$onPumpSpeedChanged(float prevSpeed, CallbackInfo ci) {
         if (level != null && !level.isClientSide) {
-            CreatePneumaticExpress.LOGGER.info("[Pneumatics Debug] Pump at {} speed changed to {}", worldPosition, getSpeed());
             PneumaticNetworkManager.get().onPumpUpdate(level, (PumpBlockEntity) (Object) this);
         }
     }
@@ -33,7 +32,7 @@ public abstract class PumpBlockEntityMixin extends KineticBlockEntity {
     private void createPneumatics$onPumpTick(CallbackInfo ci) {
         if (level != null && !level.isClientSide) {
             if (createPneumatics$pumpCooldown-- <= 0) {
-                createPneumatics$pumpCooldown = 10;
+                createPneumatics$pumpCooldown = 40;
                 if (Math.abs(getSpeed()) > 0.1f) {
                     PneumaticNetworkManager.get().onPumpUpdate(level, (PumpBlockEntity) (Object) this);
                 }

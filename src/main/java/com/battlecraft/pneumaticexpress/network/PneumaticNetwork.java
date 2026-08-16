@@ -24,6 +24,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -51,8 +52,10 @@ public class PneumaticNetwork {
 
     private float sourceSpeed = 0.0f;
     private Direction pumpDischargeDir = Direction.NORTH;
+    private Direction pumpIntakeDir = Direction.SOUTH;
     private int syncCooldown = 0;
     private int extractionCooldown = 0;
+    private int tickCounter = 0;
 
     public PneumaticNetwork(BlockPos sourcePos) {
         this.sourcePos = sourcePos;
@@ -83,11 +86,13 @@ public class PneumaticNetwork {
         this.sourceSpeed = pump.getSpeed();
 
         if (Math.abs(sourceSpeed) < 0.1f) {
+            PneumaticNetworkManager.get().rebuildPipeIndex(level);
             return;
         }
 
         BlockState pumpState = pump.getBlockState();
         if (!(pumpState.getBlock() instanceof PumpBlock)) {
+            PneumaticNetworkManager.get().rebuildPipeIndex(level);
             return;
         }
 
@@ -95,6 +100,7 @@ public class PneumaticNetwork {
         Direction dischargeDir = front;
         Direction intakeDir = front.getOpposite();
         this.pumpDischargeDir = dischargeDir;
+        this.pumpIntakeDir = intakeDir;
 
         float speedMagnitude = Math.min(0.6f, Math.max(0.06f, Math.abs(sourceSpeed) / 240.0f));
         int maxRange = Math.min(36, Math.max(6, Math.round((Math.abs(sourceSpeed) / 256.0f) * 36.0f)));
@@ -181,10 +187,13 @@ public class PneumaticNetwork {
             }
         }
 
+        PneumaticNetworkManager.get().rebuildPipeIndex(level);
+
         if (pipeBlocks.size() != prevPipeCount || airflowPoints.size() != prevAirflowCount) {
-            CreatePneumaticExpress.LOGGER.info("[Pneumatics Debug] Pump Network updated at {}: {} pipes, {} air points, range={}",
-                    sourcePos, pipeBlocks.size(), airflowPoints.size(), maxRange);
-            PacketDistributor.sendToAllPlayers(new SyncPipeAirflowPayload(sourcePos, new ArrayList<>(airflowPoints)));
+            if (level instanceof ServerLevel serverLevel) {
+                PacketDistributor.sendToPlayersTrackingChunk(serverLevel, new ChunkPos(sourcePos),
+                        new SyncPipeAirflowPayload(sourcePos, new ArrayList<>(airflowPoints)));
+            }
         }
     }
 
@@ -193,12 +202,15 @@ public class PneumaticNetwork {
             return;
         }
 
+        tickCounter++;
         float itemSpeed = Math.min(0.13f, Math.max(0.015f, Math.abs(sourceSpeed) / 960.0f));
 
+        // Periodic airflow sync to players tracking this chunk
         if (syncCooldown-- <= 0) {
-            syncCooldown = 20;
+            syncCooldown = 30;
             if (!airflowPoints.isEmpty()) {
-                PacketDistributor.sendToAllPlayers(new SyncPipeAirflowPayload(sourcePos, new ArrayList<>(airflowPoints)));
+                PacketDistributor.sendToPlayersTrackingChunk(level, new ChunkPos(sourcePos),
+                        new SyncPipeAirflowPayload(sourcePos, new ArrayList<>(airflowPoints)));
             }
         }
 
@@ -206,19 +218,32 @@ public class PneumaticNetwork {
             extractionCooldown--;
         }
 
-        handleInlets(level, itemSpeed);
+        if (!openInlets.isEmpty()) {
+            handleInlets(level, itemSpeed);
+        }
 
         PneumaticItem incoming;
         while ((incoming = incomingItems.poll()) != null) {
             activeItems.add(incoming);
+            PacketDistributor.sendToPlayersTrackingChunk(level, new ChunkPos(incoming.getCurrentPos()),
+                    new SyncPneumaticItemPayload(incoming));
         }
 
+        if (activeItems.isEmpty()) {
+            return;
+        }
+
+        boolean syncTick = (tickCounter % 6 == 0);
         List<PneumaticItem> toRemove = new ArrayList<>();
+
         for (PneumaticItem item : activeItems) {
             item.setSpeed(itemSpeed);
             item.tick();
 
-            PacketDistributor.sendToAllPlayers(new SyncPneumaticItemPayload(item));
+            if (syncTick) {
+                PacketDistributor.sendToPlayersTrackingChunk(level, new ChunkPos(item.getCurrentPos()),
+                        new SyncPneumaticItemPayload(item));
+            }
 
             if (item.getProgress() >= 1.0f) {
                 BlockPos nextPos = item.getCurrentPos().relative(item.getMovementDirection());
@@ -230,6 +255,9 @@ public class PneumaticNetwork {
                         item.setPrevProgress(item.getPrevProgress() - 1.0f);
                         item.setProgress(item.getProgress() - 1.0f);
                         item.setMovementDirection(nextDir);
+                        // Send instant sync on block transition/turn for buttery smooth rendering
+                        PacketDistributor.sendToPlayersTrackingChunk(level, new ChunkPos(nextPos),
+                                new SyncPneumaticItemPayload(item));
                     } else {
                         boolean handedOver = handleOutlet(level, item, nextPos);
                         if (handedOver) {
@@ -258,68 +286,63 @@ public class PneumaticNetwork {
 
     private void handleInlets(ServerLevel level, float itemSpeed) {
         for (BlockPos pipePos : openInlets) {
-            BlockState state = level.getBlockState(pipePos);
-            for (Direction dir : Direction.values()) {
-                if (canPipeConnectInDirection(state, dir)) {
-                    BlockPos externalPos = pipePos.relative(dir);
-                    if (isPneumaticPipe(level, externalPos) || externalPos.equals(sourcePos)) continue;
+            if (!level.hasChunkAt(pipePos)) continue;
 
-                    Vec3 nozzleFace = Vec3.atCenterOf(pipePos).add(
-                            dir.getStepX() * 0.5,
-                            dir.getStepY() * 0.5,
-                            dir.getStepZ() * 0.5
-                    );
+            Direction dir = pumpIntakeDir;
+            BlockPos externalPos = pipePos.relative(dir);
+            if (isPneumaticPipe(level, externalPos) || externalPos.equals(sourcePos)) continue;
 
-                    AABB suctionBox = new AABB(nozzleFace.x, nozzleFace.y, nozzleFace.z, nozzleFace.x, nozzleFace.y, nozzleFace.z)
-                            .inflate(0.40)
-                            .expandTowards(dir.getStepX() * 1.0, dir.getStepY() * 1.0, dir.getStepZ() * 1.0);
+            Vec3 nozzleFace = Vec3.atCenterOf(pipePos).add(
+                    dir.getStepX() * 0.5,
+                    dir.getStepY() * 0.5,
+                    dir.getStepZ() * 0.5
+            );
 
-                    List<ItemEntity> nearbyItems = level.getEntitiesOfClass(ItemEntity.class, suctionBox);
+            AABB suctionBox = new AABB(nozzleFace.x, nozzleFace.y, nozzleFace.z, nozzleFace.x, nozzleFace.y, nozzleFace.z)
+                    .inflate(0.40)
+                    .expandTowards(dir.getStepX() * 1.0, dir.getStepY() * 1.0, dir.getStepZ() * 1.0);
 
-                    for (ItemEntity entity : nearbyItems) {
-                        if (!entity.isAlive() || entity.getItem().isEmpty()) continue;
+            List<ItemEntity> nearbyItems = level.getEntitiesOfClass(ItemEntity.class, suctionBox);
 
-                        Vec3 itemPos = entity.position();
-                        Vec3 toNozzle = nozzleFace.subtract(itemPos);
-                        double dist = toNozzle.length();
+            for (ItemEntity entity : nearbyItems) {
+                if (!entity.isAlive() || entity.getItem().isEmpty()) continue;
 
-                        if (dist < 1.3) {
-                            double pullForce = Math.max(0.08, (1.3 - dist) / 1.3 * 0.18);
-                            entity.setDeltaMovement(entity.getDeltaMovement().scale(0.60).add(toNozzle.normalize().scale(pullForce)));
-                        }
+                Vec3 itemPos = entity.position();
+                Vec3 toNozzle = nozzleFace.subtract(itemPos);
+                double dist = toNozzle.length();
 
-                        if (dist < 0.50 || itemPos.distanceToSqr(nozzleFace) < 0.30) {
-                            ItemStack stack = entity.getItem().copy();
-                            entity.discard();
+                if (dist < 1.3) {
+                    double pullForce = Math.max(0.08, (1.3 - dist) / 1.3 * 0.18);
+                    entity.setDeltaMovement(entity.getDeltaMovement().scale(0.60).add(toNozzle.normalize().scale(pullForce)));
+                }
 
-                            level.playSound(null, pipePos, ModSounds.PNEUMATIC_SUCTION.get(), SoundSource.BLOCKS, 0.9f, 1.2f);
+                if (dist < 0.50 || itemPos.distanceToSqr(nozzleFace) < 0.30) {
+                    ItemStack stack = entity.getItem().copy();
+                    entity.discard();
+
+                    level.playSound(null, pipePos, ModSounds.PNEUMATIC_SUCTION.get(), SoundSource.BLOCKS, 0.9f, 1.2f);
+                    Direction initialDir = dir.getOpposite();
+                    PneumaticItem pItem = new PneumaticItem(UUID.randomUUID(), stack, pipePos, initialDir, itemSpeed);
+                    addItem(pItem);
+                    break;
+                }
+            }
+
+            if (extractionCooldown <= 0) {
+                IItemHandler handler = level.getCapability(Capabilities.ItemHandler.BLOCK, externalPos, dir.getOpposite());
+                if (handler != null) {
+                    for (int slot = 0; slot < handler.getSlots(); slot++) {
+                        ItemStack extracted = handler.extractItem(slot, 64, false);
+                        if (!extracted.isEmpty()) {
+                            level.playSound(null, pipePos, ModSounds.PNEUMATIC_SUCTION.get(), SoundSource.BLOCKS, 0.7f, 1.2f);
                             Direction initialDir = dir.getOpposite();
-                            PneumaticItem pItem = new PneumaticItem(UUID.randomUUID(), stack, pipePos, initialDir, itemSpeed);
+                            PneumaticItem pItem = new PneumaticItem(UUID.randomUUID(), extracted, pipePos, initialDir, itemSpeed);
                             addItem(pItem);
-                            CreatePneumaticExpress.LOGGER.info("[Pneumatics Debug] Ingested item {} into pipe at {}", stack, pipePos);
+
+                            float rpm = Math.abs(sourceSpeed);
+                            int calculatedCooldown = Math.max(12, Math.round(12.0f + (256.0f - Math.min(256.0f, rpm)) * (20.0f / 240.0f)));
+                            extractionCooldown = calculatedCooldown;
                             break;
-                        }
-                    }
-
-                    if (extractionCooldown <= 0) {
-                        IItemHandler handler = level.getCapability(Capabilities.ItemHandler.BLOCK, externalPos, dir.getOpposite());
-                        if (handler != null) {
-                            for (int slot = 0; slot < handler.getSlots(); slot++) {
-                                ItemStack extracted = handler.extractItem(slot, 64, false);
-                                if (!extracted.isEmpty()) {
-                                    level.playSound(null, pipePos, ModSounds.PNEUMATIC_SUCTION.get(), SoundSource.BLOCKS, 0.7f, 1.2f);
-                                    Direction initialDir = dir.getOpposite();
-                                    PneumaticItem pItem = new PneumaticItem(UUID.randomUUID(), extracted, pipePos, initialDir, itemSpeed);
-                                    addItem(pItem);
-
-                                    float rpm = Math.abs(sourceSpeed);
-                                    int calculatedCooldown = Math.max(12, Math.round(12.0f + (256.0f - Math.min(256.0f, rpm)) * (20.0f / 240.0f)));
-                                    extractionCooldown = calculatedCooldown;
-
-                                    CreatePneumaticExpress.LOGGER.info("[Pneumatics Debug] Vacuum extracted item {} (cooldown {} ticks) from chest at {}", extracted, extractionCooldown, externalPos);
-                                    break;
-                                }
-                            }
                         }
                     }
                 }
@@ -339,8 +362,8 @@ public class PneumaticNetwork {
                 float speed = downstream.getEffectiveSpeed();
                 PneumaticItem handedOver = new PneumaticItem(UUID.randomUUID(), item.getItemStack(), outletTargetPos, downstreamFlow, speed);
                 downstream.addItem(handedOver);
-                PacketDistributor.sendToAllPlayers(new RemovePneumaticItemPayload(item.getId()));
-                CreatePneumaticExpress.LOGGER.info("[Pneumatics] Handed over item {} to downstream pump at {}", item.getItemStack(), outletTargetPos);
+                PacketDistributor.sendToPlayersTrackingChunk(level, new ChunkPos(item.getCurrentPos()),
+                        new RemovePneumaticItemPayload(item.getId()));
                 return true;
             }
             return false;
@@ -353,7 +376,8 @@ public class PneumaticNetwork {
             ItemStack remainder = ItemHandlerHelper.insertItem(targetHandler, item.getItemStack(), true);
             if (remainder.isEmpty()) {
                 ItemHandlerHelper.insertItem(targetHandler, item.getItemStack(), false);
-                PacketDistributor.sendToAllPlayers(new RemovePneumaticItemPayload(item.getId()));
+                PacketDistributor.sendToPlayersTrackingChunk(level, new ChunkPos(item.getCurrentPos()),
+                        new RemovePneumaticItemPayload(item.getId()));
                 return true;
             } else if (remainder.getCount() < item.getItemStack().getCount()) {
                 int insertedCount = item.getItemStack().getCount() - remainder.getCount();
@@ -366,7 +390,8 @@ public class PneumaticNetwork {
         } else {
             if (targetState.isAir() || !targetState.isSolid()) {
                 ejectItem(level, item, dir);
-                PacketDistributor.sendToAllPlayers(new RemovePneumaticItemPayload(item.getId()));
+                PacketDistributor.sendToPlayersTrackingChunk(level, new ChunkPos(item.getCurrentPos()),
+                        new RemovePneumaticItemPayload(item.getId()));
                 return true;
             }
             return false;
@@ -391,7 +416,6 @@ public class PneumaticNetwork {
         level.addFreshEntity(entity);
 
         level.playSound(null, item.getCurrentPos(), ModSounds.PNEUMATIC_SHOOT.get(), SoundSource.BLOCKS, 0.8f, 1.0f + (level.random.nextFloat() - 0.5f) * 0.2f);
-        CreatePneumaticExpress.LOGGER.info("[Pneumatics Debug] Ejected item {} from pipe at {}", item.getItemStack(), item.getCurrentPos());
     }
 
     private Direction pickNextDirection(Level level, BlockPos pos, Direction currentDir, ItemStack itemStack) {

@@ -7,17 +7,18 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.neoforged.neoforge.network.PacketDistributor;
 
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Map;
+import java.util.*;
 
 public class PneumaticNetworkManager {
     private static final PneumaticNetworkManager INSTANCE = new PneumaticNetworkManager();
 
     private final Map<ResourceKey<Level>, Map<BlockPos, PneumaticNetwork>> networksByDimension = new HashMap<>();
+    private final Map<ResourceKey<Level>, Map<BlockPos, PneumaticNetwork>> pipeIndexByDimension = new HashMap<>();
 
     public static PneumaticNetworkManager get() {
         return INSTANCE;
@@ -29,15 +30,24 @@ public class PneumaticNetworkManager {
     }
 
     public PneumaticNetwork findNetworkForPipe(ServerLevel level, BlockPos pos) {
-        Map<BlockPos, PneumaticNetwork> dimNetworks = networksByDimension.get(level.dimension());
-        if (dimNetworks == null || dimNetworks.isEmpty()) return null;
-
-        for (PneumaticNetwork network : dimNetworks.values()) {
-            if (network.getPipeBlocks().contains(pos)) {
-                return network;
-            }
+        Map<BlockPos, PneumaticNetwork> pipeIndex = pipeIndexByDimension.get(level.dimension());
+        if (pipeIndex != null) {
+            return pipeIndex.get(pos);
         }
         return null;
+    }
+
+    public void rebuildPipeIndex(Level level) {
+        Map<BlockPos, PneumaticNetwork> dimNetworks = networksByDimension.get(level.dimension());
+        Map<BlockPos, PneumaticNetwork> newIndex = new HashMap<>();
+        if (dimNetworks != null) {
+            for (PneumaticNetwork net : dimNetworks.values()) {
+                for (BlockPos pipePos : net.getPipeBlocks()) {
+                    newIndex.put(pipePos, net);
+                }
+            }
+        }
+        pipeIndexByDimension.put(level.dimension(), newIndex);
     }
 
     public void onPumpUpdate(Level level, PumpBlockEntity pump) {
@@ -54,8 +64,11 @@ public class PneumaticNetworkManager {
         Map<BlockPos, PneumaticNetwork> dimNetworks = networksByDimension.get(level.dimension());
         if (dimNetworks != null) {
             dimNetworks.remove(sourcePos);
-            net.neoforged.neoforge.network.PacketDistributor.sendToAllPlayers(new com.battlecraft.pneumaticexpress.network.packet.SyncPipeAirflowPayload(sourcePos, java.util.Collections.emptyList()));
-            CreatePneumaticExpress.LOGGER.info("[Pneumatics Debug] Removed network at source pos {}", sourcePos);
+            rebuildPipeIndex(level);
+            if (level instanceof ServerLevel serverLevel) {
+                PacketDistributor.sendToPlayersTrackingChunk(serverLevel, new ChunkPos(sourcePos),
+                        new com.battlecraft.pneumaticexpress.network.packet.SyncPipeAirflowPayload(sourcePos, Collections.emptyList()));
+            }
         }
     }
 
@@ -75,7 +88,9 @@ public class PneumaticNetworkManager {
                 BlockEntity be = level.getBlockEntity(sourcePos);
                 if (!(be instanceof KineticBlockEntity kbe) || be.isRemoved() || Math.abs(kbe.getSpeed()) < 0.1f) {
                     iterator.remove();
-                    net.neoforged.neoforge.network.PacketDistributor.sendToAllPlayers(new com.battlecraft.pneumaticexpress.network.packet.SyncPipeAirflowPayload(sourcePos, java.util.Collections.emptyList()));
+                    rebuildPipeIndex(level);
+                    PacketDistributor.sendToPlayersTrackingChunk(level, new ChunkPos(sourcePos),
+                            new com.battlecraft.pneumaticexpress.network.packet.SyncPipeAirflowPayload(sourcePos, Collections.emptyList()));
                     continue;
                 }
 
