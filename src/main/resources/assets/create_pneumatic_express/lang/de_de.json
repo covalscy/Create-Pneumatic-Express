@@ -1,0 +1,30 @@
+{
+  "mod.create_pneumatic_express.name": "Create: Pneumatic Express",
+  "subtitles.create_pneumatic_express.pneumatic_suction": "Pneumatisches Ansaugen",
+  "subtitles.create_pneumatic_express.pneumatic_shoot": "Gegenstand aus Rohr geschossen",
+  "subtitles.create_pneumatic_express.pneumatic_whoosh": "Gegenstand saust im Rohr",
+
+  "create_pneumatic_express.goggles.pipe_title": "Pneumatikrohr",
+  "create_pneumatic_express.goggles.glass_pipe_title": "Glas-Pneumatikrohr",
+  "create_pneumatic_express.goggles.mode": "Modus: ",
+  "create_pneumatic_express.goggles.pressure": "Überdruck (Blasen)",
+  "create_pneumatic_express.goggles.vacuum": "Vakuum (Saugen)",
+  "create_pneumatic_express.goggles.direction": "Richtung: ",
+  "create_pneumatic_express.goggles.flow_speed": "Flussgeschwindigkeit: ",
+  "create_pneumatic_express.goggles.blocks_per_sec": "B/s",
+  "create_pneumatic_express.goggles.items_inside": "Gegenstände im Rohr: ",
+  "create_pneumatic_express.goggles.status": "Status: ",
+  "create_pneumatic_express.goggles.idle": "Im Ruhezustand (kein Druck)",
+
+  "create_pneumatic_express.ponder.pneumatic_pump_transport.header": "Pneumatischer Transport",
+  "create_pneumatic_express.ponder.pneumatic_pump_transport.text_1": "Die Pumpe erzeugt Luftstrom in den Rohren.",
+  "create_pneumatic_express.ponder.pneumatic_pump_transport.text_2": "Das hintere Ende zieht Items aus Kisten.",
+  "create_pneumatic_express.ponder.pneumatic_pump_transport.text_3": "Items sausen entlang des Pumpenpfeils.",
+  "create_pneumatic_express.ponder.pneumatic_pump_transport.text_4": "Am Ende gelangen Items in Kisten oder in die Welt.",
+  "create_pneumatic_express.ponder.pneumatic_pump_transport.text_5": "Offene Ansaugenden saugen Boden-Items auf.",
+
+  "create_pneumatic_express.ponder.pneumatic_smart_pipe_sorting.header": "Sortierung mit Smart Pipes",
+  "create_pneumatic_express.ponder.pneumatic_smart_pipe_sorting.text_1": "Smart Pipes sortieren Items an Abzweigungen.",
+  "create_pneumatic_express.ponder.pneumatic_smart_pipe_sorting.text_2": "Gefilterte Items biegen in ihr Rohr ab.",
+  "create_pneumatic_express.ponder.pneumatic_smart_pipe_sorting.text_3": "Andere Items fließen geradeaus weiter."
+}

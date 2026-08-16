@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.battlecraft.pneumaticexpress.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "FluidPipeBlockMixin",
+    "FluidPipeBlockEntityMixin",
+    "StraightPipeBlockEntityMixin",
+    "PumpBlockEntityMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

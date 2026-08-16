@@ -1,0 +1,27 @@
+# Gradle build and cache
+.gradle/
+build/
+out/
+bin/
+
+# Minecraft runtime run directory
+run/
+crash-reports/
+logs/
+
+# Development sources / references
+create-source/
+
+# IDE files
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+
+# OS specific
+.DS_Store
+Thumbs.db

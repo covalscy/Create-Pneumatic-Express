@@ -1,0 +1,30 @@
+{
+  "mod.create_pneumatic_express.name": "Create: Pneumatic Express",
+  "subtitles.create_pneumatic_express.pneumatic_suction": "Pneumatic suction",
+  "subtitles.create_pneumatic_express.pneumatic_shoot": "Item shot from pneumatic pipe",
+  "subtitles.create_pneumatic_express.pneumatic_whoosh": "Item whooshing in pipe",
+
+  "create_pneumatic_express.goggles.pipe_title": "Pneumatic Pipe",
+  "create_pneumatic_express.goggles.glass_pipe_title": "Glass Pneumatic Pipe",
+  "create_pneumatic_express.goggles.mode": "Mode: ",
+  "create_pneumatic_express.goggles.pressure": "Pressure (Blowing)",
+  "create_pneumatic_express.goggles.vacuum": "Vacuum (Suction)",
+  "create_pneumatic_express.goggles.direction": "Direction: ",
+  "create_pneumatic_express.goggles.flow_speed": "Flow Speed: ",
+  "create_pneumatic_express.goggles.blocks_per_sec": "b/s",
+  "create_pneumatic_express.goggles.items_inside": "Items Inside: ",
+  "create_pneumatic_express.goggles.status": "Status: ",
+  "create_pneumatic_express.goggles.idle": "Idle (No airflow)",
+
+  "create_pneumatic_express.ponder.pneumatic_pump_transport.header": "Pneumatic Item Transport",
+  "create_pneumatic_express.ponder.pneumatic_pump_transport.text_1": "The pump creates airflow through the pipes.",
+  "create_pneumatic_express.ponder.pneumatic_pump_transport.text_2": "The rear end pulls items from containers.",
+  "create_pneumatic_express.ponder.pneumatic_pump_transport.text_3": "Items travel rapidly along the pump's arrow.",
+  "create_pneumatic_express.ponder.pneumatic_pump_transport.text_4": "At the outlet, items enter a container or eject out.",
+  "create_pneumatic_express.ponder.pneumatic_pump_transport.text_5": "Open intake ends vacuum loose items off the ground.",
+
+  "create_pneumatic_express.ponder.pneumatic_smart_pipe_sorting.header": "Smart Pipe Sorting",
+  "create_pneumatic_express.ponder.pneumatic_smart_pipe_sorting.text_1": "Smart Pipes sort items at junctions.",
+  "create_pneumatic_express.ponder.pneumatic_smart_pipe_sorting.text_2": "Filtered items turn into their matching branch.",
+  "create_pneumatic_express.ponder.pneumatic_smart_pipe_sorting.text_3": "Unmatched items continue straight to overflow."
+}

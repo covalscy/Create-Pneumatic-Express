@@ -1,0 +1,30 @@
+{
+  "mod.create_pneumatic_express.name": "Create: Pneumatic Express",
+  "subtitles.create_pneumatic_express.pneumatic_suction": "気動吸引",
+  "subtitles.create_pneumatic_express.pneumatic_shoot": "パイプからアイテム射出",
+  "subtitles.create_pneumatic_express.pneumatic_whoosh": "パイプ内のアイテム飛行音",
+
+  "create_pneumatic_express.goggles.pipe_title": "気動流体パイプ",
+  "create_pneumatic_express.goggles.glass_pipe_title": "ガラス製気動パイプ",
+  "create_pneumatic_express.goggles.mode": "モード: ",
+  "create_pneumatic_express.goggles.pressure": "加圧 (送風)",
+  "create_pneumatic_express.goggles.vacuum": "真空 (吸引)",
+  "create_pneumatic_express.goggles.direction": "気流方向: ",
+  "create_pneumatic_express.goggles.flow_speed": "流速: ",
+  "create_pneumatic_express.goggles.blocks_per_sec": "ブロック/秒",
+  "create_pneumatic_express.goggles.items_inside": "内部のアイテム数: ",
+  "create_pneumatic_express.goggles.status": "状態: ",
+  "create_pneumatic_express.goggles.idle": "待機中 (気圧なし)",
+
+  "create_pneumatic_express.ponder.pneumatic_pump_transport.header": "気動アイテム輸送",
+  "create_pneumatic_express.ponder.pneumatic_pump_transport.text_1": "ポンプがパイプ網に気流を送り込みます。",
+  "create_pneumatic_express.ponder.pneumatic_pump_transport.text_2": "後端がチェストからアイテムを自動吸引します。",
+  "create_pneumatic_express.ponder.pneumatic_pump_transport.text_3": "アイテムは矢印方向に沿って高速輸送されます。",
+  "create_pneumatic_express.ponder.pneumatic_pump_transport.text_4": "出口でチェストに入るか、外に射出されます。",
+  "create_pneumatic_express.ponder.pneumatic_pump_transport.text_5": "開放された吸気口は床のアイテムを吸引します。",
+
+  "create_pneumatic_express.ponder.pneumatic_smart_pipe_sorting.header": "スマートパイプによる仕分け",
+  "create_pneumatic_express.ponder.pneumatic_smart_pipe_sorting.text_1": "スマートパイプが分岐点で自動仕分けを行います。",
+  "create_pneumatic_express.ponder.pneumatic_smart_pipe_sorting.text_2": "フィルターに一致するアイテムが優先的に分岐します。",
+  "create_pneumatic_express.ponder.pneumatic_smart_pipe_sorting.text_3": "一致しないアイテムは直進して排出されます。"
+}
