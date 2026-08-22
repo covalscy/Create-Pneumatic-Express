@@ -14,3 +14,9 @@ plugins {
 }
 
 rootProject.name = "CreatePneumaticExpress"
+
+includeBuild("create-source") {
+    dependencySubstitution {
+        substitute module("com.simibubi.create:create-1.20.1") using project(":")
+    }
+}
