@@ -61,9 +61,9 @@ repositories {
 
 dependencies {
     implementation("curse.maven:create-328085:6255513")
-    implementation("dev.engine-room.flywheel:flywheel-forge-${minecraft_version}:${flywheel_version}")
+    compileOnly("dev.engine-room.flywheel:flywheel-forge-${minecraft_version}:${flywheel_version}")
     implementation("net.createmod.ponder:Ponder-Forge-${minecraft_version}:${ponder_version}")
-    implementation("com.tterrag.registrate:Registrate:${registrate_version}")
+    compileOnly("com.tterrag.registrate:Registrate:${registrate_version}")
     compileOnly("org.jetbrains:annotations:24.0.1")
 }
 
