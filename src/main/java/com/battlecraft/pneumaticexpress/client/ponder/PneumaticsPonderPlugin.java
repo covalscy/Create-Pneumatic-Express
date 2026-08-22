@@ -21,7 +21,8 @@ public class PneumaticsPonderPlugin implements PonderPlugin {
                 AllBlocks.MECHANICAL_PUMP.getId(),
                 AllBlocks.FLUID_PIPE.getId(),
                 AllBlocks.GLASS_FLUID_PIPE.getId(),
-                AllBlocks.ENCASED_FLUID_PIPE.getId()
+                AllBlocks.ENCASED_FLUID_PIPE.getId(),
+                AllBlocks.FLUID_VALVE.getId()
         ).addStoryBoard("pneumatic_pump_transport", PneumaticsPonderScenes::pumpTransport, AllCreatePonderTags.LOGISTICS, AllCreatePonderTags.FLUIDS);
 
         helper.forComponents(

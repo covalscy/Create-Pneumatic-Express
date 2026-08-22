@@ -7,7 +7,9 @@ import com.battlecraft.pneumaticexpress.particle.ModParticles;
 import com.battlecraft.pneumaticexpress.sound.ModSounds;
 import com.battlecraft.pneumaticexpress.transport.PneumaticPipeItemHandler;
 import com.simibubi.create.content.fluids.pipes.FluidPipeBlockEntity;
+import com.simibubi.create.content.fluids.pipes.SmartFluidPipeBlockEntity;
 import com.simibubi.create.content.fluids.pipes.StraightPipeBlockEntity;
+import com.simibubi.create.content.fluids.pipes.valve.FluidValveBlockEntity;
 import com.simibubi.create.content.fluids.pump.PumpBlockEntity;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
@@ -72,7 +74,8 @@ public class CreatePneumaticExpress {
     @SubscribeEvent
     public void onAttachCapabilities(AttachCapabilitiesEvent<BlockEntity> event) {
         BlockEntity be = event.getObject();
-        if (be instanceof FluidPipeBlockEntity || be instanceof StraightPipeBlockEntity || be instanceof PumpBlockEntity) {
+        if (be instanceof FluidPipeBlockEntity || be instanceof StraightPipeBlockEntity || be instanceof PumpBlockEntity
+                || be instanceof SmartFluidPipeBlockEntity || be instanceof FluidValveBlockEntity) {
             event.addCapability(new ResourceLocation(MOD_ID, "pipe_item_handler"), new ICapabilityProvider() {
                 private final Map<Direction, LazyOptional<IItemHandler>> handlers = new EnumMap<>(Direction.class);
 
