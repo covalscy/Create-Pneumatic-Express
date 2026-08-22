@@ -1,22 +1,22 @@
 package com.battlecraft.pneumaticexpress.config;
 
-import net.neoforged.neoforge.common.ModConfigSpec;
+import net.minecraftforge.common.ForgeConfigSpec;
 import org.apache.commons.lang3.tuple.Pair;
 
 public class ModConfig {
     public static final Client CLIENT;
-    public static final ModConfigSpec CLIENT_SPEC;
+    public static final ForgeConfigSpec CLIENT_SPEC;
 
     static {
-        Pair<Client, ModConfigSpec> clientPair = new ModConfigSpec.Builder().configure(Client::new);
+        Pair<Client, ForgeConfigSpec> clientPair = new ForgeConfigSpec.Builder().configure(Client::new);
         CLIENT = clientPair.getLeft();
         CLIENT_SPEC = clientPair.getRight();
     }
 
     public static class Client {
-        public final ModConfigSpec.BooleanValue debugPipeAirflowParticles;
+        public final ForgeConfigSpec.BooleanValue debugPipeAirflowParticles;
 
-        public Client(ModConfigSpec.Builder builder) {
+        public Client(ForgeConfigSpec.Builder builder) {
             builder.push("debug");
             debugPipeAirflowParticles = builder
                     .comment("If true, spawns debug airflow particles inside all pipes to visualize the network flow direction.")

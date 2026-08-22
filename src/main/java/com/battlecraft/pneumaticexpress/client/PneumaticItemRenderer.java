@@ -16,7 +16,7 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.minecraftforge.client.event.RenderLevelStageEvent;
 
 import java.util.Collection;
 
@@ -35,7 +35,7 @@ public class PneumaticItemRenderer {
         Camera camera = mc.gameRenderer.getMainCamera();
         Vec3 view = camera.getPosition();
         PoseStack ms = event.getPoseStack();
-        float partialTicks = event.getPartialTick().getGameTimeDeltaPartialTick(false);
+        float partialTicks = event.getPartialTick();
 
         for (PneumaticItem item : items) {
             if (item.getItemStack().isEmpty()) continue;

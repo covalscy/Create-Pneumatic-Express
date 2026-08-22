@@ -2,9 +2,8 @@ package com.battlecraft.pneumaticexpress.transport;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 
@@ -111,10 +110,10 @@ public class PneumaticItem {
         );
     }
 
-    public CompoundTag serializeNBT(HolderLookup.Provider registries) {
+    public CompoundTag serializeNBT() {
         CompoundTag tag = new CompoundTag();
         tag.putUUID("Id", id);
-        tag.put("Item", itemStack.saveOptional(registries));
+        tag.put("Item", itemStack.save(new CompoundTag()));
         tag.putLong("Pos", currentPos.asLong());
         tag.putInt("Dir", movementDirection.get3DDataValue());
         tag.putFloat("Progress", progress);
@@ -122,9 +121,9 @@ public class PneumaticItem {
         return tag;
     }
 
-    public static PneumaticItem deserializeNBT(CompoundTag tag, HolderLookup.Provider registries) {
+    public static PneumaticItem deserializeNBT(CompoundTag tag) {
         UUID id = tag.getUUID("Id");
-        ItemStack stack = ItemStack.parseOptional(registries, tag.getCompound("Item"));
+        ItemStack stack = ItemStack.of(tag.getCompound("Item"));
         BlockPos pos = BlockPos.of(tag.getLong("Pos"));
         Direction dir = Direction.from3DDataValue(tag.getInt("Dir"));
         float speed = tag.getFloat("Speed");
@@ -134,9 +133,9 @@ public class PneumaticItem {
         return item;
     }
 
-    public void encode(RegistryFriendlyByteBuf buf) {
+    public void encode(FriendlyByteBuf buf) {
         buf.writeUUID(id);
-        ItemStack.OPTIONAL_STREAM_CODEC.encode(buf, itemStack);
+        buf.writeItem(itemStack);
         buf.writeBlockPos(currentPos);
         buf.writeEnum(movementDirection);
         buf.writeFloat(progress);
@@ -144,9 +143,9 @@ public class PneumaticItem {
         buf.writeFloat(speed);
     }
 
-    public static PneumaticItem decode(RegistryFriendlyByteBuf buf) {
+    public static PneumaticItem decode(FriendlyByteBuf buf) {
         UUID id = buf.readUUID();
-        ItemStack stack = ItemStack.OPTIONAL_STREAM_CODEC.decode(buf);
+        ItemStack stack = buf.readItem();
         BlockPos pos = buf.readBlockPos();
         Direction dir = buf.readEnum(Direction.class);
         float progress = buf.readFloat();

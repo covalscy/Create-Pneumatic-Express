@@ -1,6 +1,8 @@
 package com.battlecraft.pneumaticexpress.network;
 
 import com.battlecraft.pneumaticexpress.CreatePneumaticExpress;
+import com.battlecraft.pneumaticexpress.network.packet.PneumaticPacketHandler;
+import com.battlecraft.pneumaticexpress.network.packet.SyncPipeAirflowPacket;
 import com.simibubi.create.content.fluids.pump.PumpBlockEntity;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import net.minecraft.core.BlockPos;
@@ -8,10 +10,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 import java.util.*;
 
@@ -104,8 +104,8 @@ public class PneumaticNetworkManager {
             dimNetworks.remove(sourcePos);
             rebuildPipeIndex(level);
             if (level instanceof ServerLevel serverLevel) {
-                PacketDistributor.sendToPlayersTrackingChunk(serverLevel, new ChunkPos(sourcePos),
-                        new com.battlecraft.pneumaticexpress.network.packet.SyncPipeAirflowPayload(sourcePos, Collections.emptyList()));
+                PneumaticPacketHandler.sendToTrackingChunk(serverLevel, sourcePos,
+                        new SyncPipeAirflowPacket(sourcePos, Collections.emptyList()));
             }
         }
     }
@@ -127,8 +127,8 @@ public class PneumaticNetworkManager {
                 if (!(be instanceof KineticBlockEntity kbe) || be.isRemoved() || Math.abs(kbe.getSpeed()) < 0.1f) {
                     iterator.remove();
                     rebuildPipeIndex(level);
-                    PacketDistributor.sendToPlayersTrackingChunk(level, new ChunkPos(sourcePos),
-                            new com.battlecraft.pneumaticexpress.network.packet.SyncPipeAirflowPayload(sourcePos, Collections.emptyList()));
+                    PneumaticPacketHandler.sendToTrackingChunk(level, sourcePos,
+                            new SyncPipeAirflowPacket(sourcePos, Collections.emptyList()));
                     continue;
                 }
 
