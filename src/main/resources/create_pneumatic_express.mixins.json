@@ -7,7 +7,8 @@
     "FluidPipeBlockMixin",
     "FluidPipeBlockEntityMixin",
     "StraightPipeBlockEntityMixin",
-    "PumpBlockEntityMixin"
+    "PumpBlockEntityMixin",
+    "FluidValveBlockEntityMixin"
   ],
   "injectors": {
     "defaultRequire": 1

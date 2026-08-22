@@ -6,6 +6,9 @@
 
   "create_pneumatic_express.goggles.pipe_title": "Tubería neumática",
   "create_pneumatic_express.goggles.glass_pipe_title": "Tubería neumática de cristal",
+  "create_pneumatic_express.goggles.valve_title": "Válvula neumática",
+  "create_pneumatic_express.goggles.valve_open": "Abierta (Flujo activo)",
+  "create_pneumatic_express.goggles.valve_closed": "Cerrada (Flujo bloqueado)",
   "create_pneumatic_express.goggles.mode": "Modo: ",
   "create_pneumatic_express.goggles.pressure": "Presión (Soplado)",
   "create_pneumatic_express.goggles.vacuum": "Vacío (Succión)",
@@ -13,6 +16,7 @@
   "create_pneumatic_express.goggles.flow_speed": "Velocidad de flujo: ",
   "create_pneumatic_express.goggles.blocks_per_sec": "b/s",
   "create_pneumatic_express.goggles.items_inside": "Objetos dentro: ",
+  "create_pneumatic_express.goggles.items_waiting": "Objetos retenidos: ",
   "create_pneumatic_express.goggles.status": "Estado: ",
   "create_pneumatic_express.goggles.idle": "En reposo (sin presión)",
 

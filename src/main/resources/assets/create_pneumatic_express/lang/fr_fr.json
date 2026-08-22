@@ -6,6 +6,9 @@
 
   "create_pneumatic_express.goggles.pipe_title": "Tuyau pneumatique",
   "create_pneumatic_express.goggles.glass_pipe_title": "Tuyau pneumatique en verre",
+  "create_pneumatic_express.goggles.valve_title": "Vanne pneumatique",
+  "create_pneumatic_express.goggles.valve_open": "Ouverte (Flux actif)",
+  "create_pneumatic_express.goggles.valve_closed": "Fermée (Flux bloqué)",
   "create_pneumatic_express.goggles.mode": "Mode: ",
   "create_pneumatic_express.goggles.pressure": "Pression (Souffler)",
   "create_pneumatic_express.goggles.vacuum": "Vide (Aspiration)",
@@ -13,6 +16,7 @@
   "create_pneumatic_express.goggles.flow_speed": "Vitesse du flux: ",
   "create_pneumatic_express.goggles.blocks_per_sec": "b/s",
   "create_pneumatic_express.goggles.items_inside": "Objets à l'intérieur: ",
+  "create_pneumatic_express.goggles.items_waiting": "Objets bloqués: ",
   "create_pneumatic_express.goggles.status": "Statut: ",
   "create_pneumatic_express.goggles.idle": "Au repos (pas de pression)",
 

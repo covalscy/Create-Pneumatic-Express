@@ -38,6 +38,11 @@ public class ClientPneumaticManager {
                 existing.setCurrentPos(received.getCurrentPos());
                 existing.setPrevProgress(received.getPrevProgress());
                 existing.setProgress(received.getProgress());
+            } else {
+                if (received.getProgress() >= 0.98f || Math.abs(existing.getProgress() - received.getProgress()) > 0.2f) {
+                    existing.setProgress(received.getProgress());
+                    existing.setPrevProgress(received.getPrevProgress());
+                }
             }
         } else {
             activeItems.put(received.getId(), received);
@@ -98,8 +103,8 @@ public class ClientPneumaticManager {
         while (iterator.hasNext()) {
             PneumaticItem item = iterator.next();
             item.tick();
-            if (item.getProgress() > 1.3f) {
-                iterator.remove();
+            if (item.getProgress() >= 0.99f) {
+                item.setProgress(0.99f);
             }
         }
         rebuildPosIndex();

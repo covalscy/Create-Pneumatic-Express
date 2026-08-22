@@ -14,6 +14,7 @@ import com.simibubi.create.content.fluids.pipes.FluidPipeBlock;
 import com.simibubi.create.content.fluids.pipes.GlassFluidPipeBlock;
 import com.simibubi.create.content.fluids.pipes.IAxisPipe;
 import com.simibubi.create.content.fluids.pipes.SmartFluidPipeBlock;
+import com.simibubi.create.content.fluids.pipes.valve.FluidValveBlock;
 import com.simibubi.create.content.fluids.pump.PumpBlock;
 import com.simibubi.create.content.fluids.pump.PumpBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
@@ -114,7 +115,8 @@ public class PneumaticNetwork {
             Queue<BlockPos> queue = new LinkedList<>();
             pipeBlocks.add(dischargeStart);
             pipeDistances.put(dischargeStart, 1);
-            if (!(level.getBlockState(dischargeStart).getBlock() instanceof PumpBlock)) {
+            BlockState startState = level.getBlockState(dischargeStart);
+            if (!(startState.getBlock() instanceof PumpBlock) && isValveOpen(startState)) {
                 queue.add(dischargeStart);
             }
 
@@ -134,7 +136,8 @@ public class PneumaticNetwork {
                             pipeBlocks.add(neighbor);
                             pipeDistances.put(neighbor, currentDist + 1);
 
-                            if (!(level.getBlockState(neighbor).getBlock() instanceof PumpBlock)) {
+                            BlockState neighborState = level.getBlockState(neighbor);
+                            if (!(neighborState.getBlock() instanceof PumpBlock) && isValveOpen(neighborState)) {
                                 queue.add(neighbor);
                             }
                         }
@@ -173,14 +176,16 @@ public class PneumaticNetwork {
                                 openOutlets.add(pos);
                                 airflowPoints.add(new PipeAirflowData(pos, dir, dir, speedMagnitude, true, false));
                             }
-                        } else if (dist > 0) {
+                        } else if (dist > 0 && isValveOpen(state)) {
                             openOutlets.add(pos);
                             airflowPoints.add(new PipeAirflowData(pos, dir, dir, speedMagnitude, true, false));
                         }
                     } else if (pipeBlocks.contains(neighbor)) {
                         int nextDist = pipeDistances.getOrDefault(neighbor, 0);
                         if (nextDist > dist) {
-                            airflowPoints.add(new PipeAirflowData(pos, dir, dir, speedMagnitude, true, true));
+                            if (isValveOpen(state)) {
+                                airflowPoints.add(new PipeAirflowData(pos, dir, dir, speedMagnitude, true, true));
+                            }
                         }
                     }
                 }
@@ -420,6 +425,10 @@ public class PneumaticNetwork {
 
     private Direction pickNextDirection(Level level, BlockPos pos, Direction currentDir, ItemStack itemStack) {
         BlockState state = level.getBlockState(pos);
+        if (!isValveOpen(state)) {
+            return null;
+        }
+
         int currentDist = pipeDistances.getOrDefault(pos, 0);
 
         List<Direction> prioritySmartDirections = new ArrayList<>();
@@ -493,6 +502,10 @@ public class PneumaticNetwork {
         }
 
         BlockState state = level.getBlockState(pos);
+        if (!isValveOpen(state)) {
+            return null;
+        }
+
         int currentDist = pipeDistances.getOrDefault(pos, 0);
 
         for (Direction d : Direction.values()) {
@@ -502,6 +515,17 @@ public class PneumaticNetwork {
             }
         }
         return null;
+    }
+
+    public static boolean isValve(BlockState state) {
+        return state.getBlock() instanceof FluidValveBlock;
+    }
+
+    public static boolean isValveOpen(BlockState state) {
+        if (state.getBlock() instanceof FluidValveBlock) {
+            return state.hasProperty(FluidValveBlock.ENABLED) && state.getValue(FluidValveBlock.ENABLED);
+        }
+        return true;
     }
 
     public static boolean isPipeCarryingFluid(Level level, BlockPos pos) {
@@ -525,6 +549,7 @@ public class PneumaticNetwork {
                 || state.getBlock() instanceof EncasedPipeBlock
                 || state.getBlock() instanceof GlassFluidPipeBlock
                 || state.getBlock() instanceof SmartFluidPipeBlock
+                || state.getBlock() instanceof FluidValveBlock
                 || state.getBlock() instanceof AxisPipeBlock
                 || state.getBlock() instanceof IAxisPipe
                 || state.getBlock() instanceof PumpBlock;
@@ -536,6 +561,9 @@ public class PneumaticNetwork {
         }
         if (state.getBlock() instanceof EncasedPipeBlock) {
             return state.getValue(EncasedPipeBlock.FACING_TO_PROPERTY_MAP.get(direction));
+        }
+        if (state.getBlock() instanceof FluidValveBlock) {
+            return FluidValveBlock.getPipeAxis(state) == direction.getAxis();
         }
         if (state.getBlock() instanceof IAxisPipe) {
             return ((IAxisPipe) state.getBlock()).getAxis(state) == direction.getAxis();

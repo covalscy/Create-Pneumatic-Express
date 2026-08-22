@@ -6,6 +6,9 @@
 
   "create_pneumatic_express.goggles.pipe_title": "気動流体パイプ",
   "create_pneumatic_express.goggles.glass_pipe_title": "ガラス製気動パイプ",
+  "create_pneumatic_express.goggles.valve_title": "気動流体バルブ",
+  "create_pneumatic_express.goggles.valve_open": "開放 (気流有効)",
+  "create_pneumatic_express.goggles.valve_closed": "閉鎖 (気流遮断)",
   "create_pneumatic_express.goggles.mode": "モード: ",
   "create_pneumatic_express.goggles.pressure": "加圧 (送風)",
   "create_pneumatic_express.goggles.vacuum": "真空 (吸引)",
@@ -13,6 +16,7 @@
   "create_pneumatic_express.goggles.flow_speed": "流速: ",
   "create_pneumatic_express.goggles.blocks_per_sec": "ブロック/秒",
   "create_pneumatic_express.goggles.items_inside": "内部のアイテム数: ",
+  "create_pneumatic_express.goggles.items_waiting": "停止中のアイテム数: ",
   "create_pneumatic_express.goggles.status": "状態: ",
   "create_pneumatic_express.goggles.idle": "待機中 (気圧なし)",
 

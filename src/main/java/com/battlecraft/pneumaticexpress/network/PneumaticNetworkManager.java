@@ -4,6 +4,7 @@ import com.battlecraft.pneumaticexpress.CreatePneumaticExpress;
 import com.simibubi.create.content.fluids.pump.PumpBlockEntity;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -56,6 +57,43 @@ public class PneumaticNetworkManager {
         BlockPos pos = pump.getBlockPos();
         PneumaticNetwork network = getOrCreateNetwork(level, pos);
         network.updatePumpNetwork(level, pump);
+    }
+
+    public void onValveUpdate(Level level, BlockPos valvePos) {
+        if (level.isClientSide) return;
+
+        Map<BlockPos, PneumaticNetwork> dimNetworks = networksByDimension.get(level.dimension());
+        if (dimNetworks == null || dimNetworks.isEmpty()) return;
+
+        Set<PneumaticNetwork> networksToUpdate = new HashSet<>();
+
+        if (level instanceof ServerLevel serverLevel) {
+            PneumaticNetwork directNet = findNetworkForPipe(serverLevel, valvePos);
+            if (directNet != null) {
+                networksToUpdate.add(directNet);
+            }
+
+            for (Direction dir : Direction.values()) {
+                BlockPos neighbor = valvePos.relative(dir);
+                PneumaticNetwork neighborNet = findNetworkForPipe(serverLevel, neighbor);
+                if (neighborNet != null) {
+                    networksToUpdate.add(neighborNet);
+                }
+            }
+        }
+
+        for (PneumaticNetwork net : dimNetworks.values()) {
+            if (net.getPipeBlocks().contains(valvePos)) {
+                networksToUpdate.add(net);
+            }
+        }
+
+        for (PneumaticNetwork net : networksToUpdate) {
+            BlockPos pumpPos = net.getSourcePos();
+            if (level.getBlockEntity(pumpPos) instanceof PumpBlockEntity pumpBE) {
+                net.updatePumpNetwork(level, pumpBE);
+            }
+        }
     }
 
     public void onSourceRemoved(Level level, BlockPos sourcePos) {

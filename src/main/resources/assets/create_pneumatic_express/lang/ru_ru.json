@@ -6,6 +6,9 @@
 
   "create_pneumatic_express.goggles.pipe_title": "Пневматическая труба",
   "create_pneumatic_express.goggles.glass_pipe_title": "Стеклянная пневмо-труба",
+  "create_pneumatic_express.goggles.valve_title": "Клапан пневмотрубы",
+  "create_pneumatic_express.goggles.valve_open": "Открыт (Поток активен)",
+  "create_pneumatic_express.goggles.valve_closed": "Закрыт (Поток заблокирован)",
   "create_pneumatic_express.goggles.mode": "Режим: ",
   "create_pneumatic_express.goggles.pressure": "Наддув (Давление)",
   "create_pneumatic_express.goggles.vacuum": "Вакуум (Всасывание)",
@@ -13,6 +16,7 @@
   "create_pneumatic_express.goggles.flow_speed": "Скорость потока: ",
   "create_pneumatic_express.goggles.blocks_per_sec": "б/с",
   "create_pneumatic_express.goggles.items_inside": "Предметов внутри: ",
+  "create_pneumatic_express.goggles.items_waiting": "Остановлено предметов: ",
   "create_pneumatic_express.goggles.status": "Статус: ",
   "create_pneumatic_express.goggles.idle": "В покое (нет давления)",
 

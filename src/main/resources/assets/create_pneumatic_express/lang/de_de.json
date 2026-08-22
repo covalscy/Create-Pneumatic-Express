@@ -6,6 +6,9 @@
 
   "create_pneumatic_express.goggles.pipe_title": "Pneumatikrohr",
   "create_pneumatic_express.goggles.glass_pipe_title": "Glas-Pneumatikrohr",
+  "create_pneumatic_express.goggles.valve_title": "Pneumatik-Ventil",
+  "create_pneumatic_express.goggles.valve_open": "Offen (Luftstrom aktiv)",
+  "create_pneumatic_express.goggles.valve_closed": "Geschlossen (Luftstrom blockiert)",
   "create_pneumatic_express.goggles.mode": "Modus: ",
   "create_pneumatic_express.goggles.pressure": "Überdruck (Blasen)",
   "create_pneumatic_express.goggles.vacuum": "Vakuum (Saugen)",
@@ -13,6 +16,7 @@
   "create_pneumatic_express.goggles.flow_speed": "Flussgeschwindigkeit: ",
   "create_pneumatic_express.goggles.blocks_per_sec": "B/s",
   "create_pneumatic_express.goggles.items_inside": "Gegenstände im Rohr: ",
+  "create_pneumatic_express.goggles.items_waiting": "Gestoppte Gegenstände: ",
   "create_pneumatic_express.goggles.status": "Status: ",
   "create_pneumatic_express.goggles.idle": "Im Ruhezustand (kein Druck)",
 

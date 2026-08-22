@@ -6,6 +6,9 @@
 
   "create_pneumatic_express.goggles.pipe_title": "Pneumatic Pipe",
   "create_pneumatic_express.goggles.glass_pipe_title": "Glass Pneumatic Pipe",
+  "create_pneumatic_express.goggles.valve_title": "Pneumatic Fluid Valve",
+  "create_pneumatic_express.goggles.valve_open": "Open (Flow Active)",
+  "create_pneumatic_express.goggles.valve_closed": "Closed (Flow Blocked)",
   "create_pneumatic_express.goggles.mode": "Mode: ",
   "create_pneumatic_express.goggles.pressure": "Pressure (Blowing)",
   "create_pneumatic_express.goggles.vacuum": "Vacuum (Suction)",
@@ -13,6 +16,7 @@
   "create_pneumatic_express.goggles.flow_speed": "Flow Speed: ",
   "create_pneumatic_express.goggles.blocks_per_sec": "b/s",
   "create_pneumatic_express.goggles.items_inside": "Items Inside: ",
+  "create_pneumatic_express.goggles.items_waiting": "Items Stopped: ",
   "create_pneumatic_express.goggles.status": "Status: ",
   "create_pneumatic_express.goggles.idle": "Idle (No airflow)",
 

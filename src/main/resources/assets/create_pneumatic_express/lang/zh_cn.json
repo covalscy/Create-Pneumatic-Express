@@ -6,6 +6,9 @@
 
   "create_pneumatic_express.goggles.pipe_title": "气动流体管道",
   "create_pneumatic_express.goggles.glass_pipe_title": "玻璃气动管道",
+  "create_pneumatic_express.goggles.valve_title": "气动流体阀门",
+  "create_pneumatic_express.goggles.valve_open": "开启 (气流通畅)",
+  "create_pneumatic_express.goggles.valve_closed": "关闭 (气流阻断)",
   "create_pneumatic_express.goggles.mode": "模式: ",
   "create_pneumatic_express.goggles.pressure": "增压 (吹送)",
   "create_pneumatic_express.goggles.vacuum": "真空 (吸取)",
@@ -13,6 +16,7 @@
   "create_pneumatic_express.goggles.flow_speed": "气流速度: ",
   "create_pneumatic_express.goggles.blocks_per_sec": "格/秒",
   "create_pneumatic_express.goggles.items_inside": "内部物品: ",
+  "create_pneumatic_express.goggles.items_waiting": "滞留物品: ",
   "create_pneumatic_express.goggles.status": "状态: ",
   "create_pneumatic_express.goggles.idle": "静止 (无气压)",
 
