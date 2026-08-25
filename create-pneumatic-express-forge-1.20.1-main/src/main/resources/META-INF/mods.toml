@@ -1,0 +1,32 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="create_pneumatic_express"
+version="${file.jarVersion}"
+displayName="Create: Pneumatic Express"
+authors="Covalscy; Forge 1.20.1 backport"
+logoFile="logo.png"
+description='''Visible high-speed pneumatic item transportation in Create pipes. Forge 1.20.1 backport of Covalscy's work.'''
+
+[[dependencies.create_pneumatic_express]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.create_pneumatic_express]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.21)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.create_pneumatic_express]]
+modId="create"
+mandatory=true
+versionRange="[6.0.8,7.0.0)"
+ordering="AFTER"
+side="BOTH"

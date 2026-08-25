@@ -1,0 +1,30 @@
+{
+  "mod.create_pneumatic_express.name": "Create: Pneumatic Express",
+  "subtitles.create_pneumatic_express.pneumatic_suction": "Succión neumática",
+  "subtitles.create_pneumatic_express.pneumatic_shoot": "Objeto disparado de tubería",
+  "subtitles.create_pneumatic_express.pneumatic_whoosh": "Objeto zumbando en tubería",
+
+  "create_pneumatic_express.goggles.pipe_title": "Tubería neumática",
+  "create_pneumatic_express.goggles.glass_pipe_title": "Tubería neumática de cristal",
+  "create_pneumatic_express.goggles.mode": "Modo: ",
+  "create_pneumatic_express.goggles.pressure": "Presión (Soplado)",
+  "create_pneumatic_express.goggles.vacuum": "Vacío (Succión)",
+  "create_pneumatic_express.goggles.direction": "Dirección: ",
+  "create_pneumatic_express.goggles.flow_speed": "Velocidad de flujo: ",
+  "create_pneumatic_express.goggles.blocks_per_sec": "b/s",
+  "create_pneumatic_express.goggles.items_inside": "Objetos dentro: ",
+  "create_pneumatic_express.goggles.status": "Estado: ",
+  "create_pneumatic_express.goggles.idle": "En reposo (sin presión)",
+
+  "create_pneumatic_express.ponder.pneumatic_pump_transport.header": "Transporte Neumático",
+  "create_pneumatic_express.ponder.pneumatic_pump_transport.text_1": "La bomba crea flujo de aire en las tuberías.",
+  "create_pneumatic_express.ponder.pneumatic_pump_transport.text_2": "La parte trasera succiona objetos de cofres.",
+  "create_pneumatic_express.ponder.pneumatic_pump_transport.text_3": "Los objetos viajan rápido siguiendo la flecha.",
+  "create_pneumatic_express.ponder.pneumatic_pump_transport.text_4": "Al salir, entran a un cofre o se disparan al mundo.",
+  "create_pneumatic_express.ponder.pneumatic_pump_transport.text_5": "La boquilla abierta succiona objetos del suelo.",
+
+  "create_pneumatic_express.ponder.pneumatic_smart_pipe_sorting.header": "Clasificación con Tuberías Inteligentes",
+  "create_pneumatic_express.ponder.pneumatic_smart_pipe_sorting.text_1": "Las tuberías inteligentes clasifican en cruces.",
+  "create_pneumatic_express.ponder.pneumatic_smart_pipe_sorting.text_2": "Los objetos filtrados giran a su conducto.",
+  "create_pneumatic_express.ponder.pneumatic_smart_pipe_sorting.text_3": "El resto continúa directo al descarte."
+}

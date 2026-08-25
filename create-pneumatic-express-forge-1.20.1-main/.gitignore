@@ -1,0 +1,21 @@
+# Local ForgeGradle state and build outputs
+.gradle/
+build/
+out/
+run/
+logs/
+
+# Local binary dependencies and the private smoke-test profile
+libs/
+testprofile/
+.tools/
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# Local worker/IDE artifacts
+SANDBOX_OK.txt
+*.log
+*.hprof
+.idea/
+*.iml
+.vscode/

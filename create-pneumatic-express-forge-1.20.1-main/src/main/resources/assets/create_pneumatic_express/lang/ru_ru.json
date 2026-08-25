@@ -1,0 +1,30 @@
+{
+  "mod.create_pneumatic_express.name": "Create: Pneumatic Express",
+  "subtitles.create_pneumatic_express.pneumatic_suction": "Всасывание пневмопочты",
+  "subtitles.create_pneumatic_express.pneumatic_shoot": "Выстрел предмета из пневмотрубы",
+  "subtitles.create_pneumatic_express.pneumatic_whoosh": "Свист предмета в пневмотрубе",
+
+  "create_pneumatic_express.goggles.pipe_title": "Пневматическая труба",
+  "create_pneumatic_express.goggles.glass_pipe_title": "Стеклянная пневмо-труба",
+  "create_pneumatic_express.goggles.mode": "Режим: ",
+  "create_pneumatic_express.goggles.pressure": "Наддув (Давление)",
+  "create_pneumatic_express.goggles.vacuum": "Вакуум (Всасывание)",
+  "create_pneumatic_express.goggles.direction": "Направление: ",
+  "create_pneumatic_express.goggles.flow_speed": "Скорость потока: ",
+  "create_pneumatic_express.goggles.blocks_per_sec": "б/с",
+  "create_pneumatic_express.goggles.items_inside": "Предметов внутри: ",
+  "create_pneumatic_express.goggles.status": "Статус: ",
+  "create_pneumatic_express.goggles.idle": "В покое (нет давления)",
+
+  "create_pneumatic_express.ponder.pneumatic_pump_transport.header": "Пневматическая транспортировка",
+  "create_pneumatic_express.ponder.pneumatic_pump_transport.text_1": "Помпа создает поток воздуха в трубах.",
+  "create_pneumatic_express.ponder.pneumatic_pump_transport.text_2": "Задний торец затягивает предметы из сундука.",
+  "create_pneumatic_express.ponder.pneumatic_pump_transport.text_3": "Предметы быстро летят по направлению стрелки.",
+  "create_pneumatic_express.ponder.pneumatic_pump_transport.text_4": "На выходе предметы попадают в сундук или вылетают наружу.",
+  "create_pneumatic_express.ponder.pneumatic_pump_transport.text_5": "Открытый торец всасывает предметы с пола.",
+
+  "create_pneumatic_express.ponder.pneumatic_smart_pipe_sorting.header": "Сортировка умными трубами",
+  "create_pneumatic_express.ponder.pneumatic_smart_pipe_sorting.text_1": "Умные трубы (Smart Pipe) сортируют предметы на развилках.",
+  "create_pneumatic_express.ponder.pneumatic_smart_pipe_sorting.text_2": "Предметы по фильтру поворачивают в настроенную трубу.",
+  "create_pneumatic_express.ponder.pneumatic_smart_pipe_sorting.text_3": "Остальные предметы идут прямо в сброс."
+}

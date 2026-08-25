@@ -1,0 +1,30 @@
+{
+  "mod.create_pneumatic_express.name": "Create: Pneumatic Express",
+  "subtitles.create_pneumatic_express.pneumatic_suction": "Sucção pneumática",
+  "subtitles.create_pneumatic_express.pneumatic_shoot": "Item disparado do tubo",
+  "subtitles.create_pneumatic_express.pneumatic_whoosh": "Item voando pelo tubo",
+
+  "create_pneumatic_express.goggles.pipe_title": "Tubo Pneumático",
+  "create_pneumatic_express.goggles.glass_pipe_title": "Tubo Pneumático de Vidro",
+  "create_pneumatic_express.goggles.mode": "Modo: ",
+  "create_pneumatic_express.goggles.pressure": "Pressão (Soprando)",
+  "create_pneumatic_express.goggles.vacuum": "Vácuo (Sugando)",
+  "create_pneumatic_express.goggles.direction": "Direção: ",
+  "create_pneumatic_express.goggles.flow_speed": "Velocidade do fluxo: ",
+  "create_pneumatic_express.goggles.blocks_per_sec": "b/s",
+  "create_pneumatic_express.goggles.items_inside": "Itens no interior: ",
+  "create_pneumatic_express.goggles.status": "Estado: ",
+  "create_pneumatic_express.goggles.idle": "Inativo (sem pressão)",
+
+  "create_pneumatic_express.ponder.pneumatic_pump_transport.header": "Transporte Pneumático",
+  "create_pneumatic_express.ponder.pneumatic_pump_transport.text_1": "A bomba gera fluxo de ar nos tubos.",
+  "create_pneumatic_express.ponder.pneumatic_pump_transport.text_2": "A traseira puxa itens de baús adjacentes.",
+  "create_pneumatic_express.ponder.pneumatic_pump_transport.text_3": "Os itens viajam rápido na direção da seta.",
+  "create_pneumatic_express.ponder.pneumatic_pump_transport.text_4": "Na saída, entram em baús ou são expelidos.",
+  "create_pneumatic_express.ponder.pneumatic_pump_transport.text_5": "Entradas abertas aspiram itens do chão.",
+
+  "create_pneumatic_express.ponder.pneumatic_smart_pipe_sorting.header": "Triagem com Tubos Inteligentes",
+  "create_pneumatic_express.ponder.pneumatic_smart_pipe_sorting.text_1": "Tubos inteligentes realizam triagem em cruzamentos.",
+  "create_pneumatic_express.ponder.pneumatic_smart_pipe_sorting.text_2": "Itens filtrados curvam para o ramal correto.",
+  "create_pneumatic_express.ponder.pneumatic_smart_pipe_sorting.text_3": "Os demais itens continuam até o descarte."
+}

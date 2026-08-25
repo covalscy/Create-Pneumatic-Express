@@ -1,0 +1,30 @@
+{
+  "mod.create_pneumatic_express.name": "Create: Pneumatic Express",
+  "subtitles.create_pneumatic_express.pneumatic_suction": "Aspiration pneumatique",
+  "subtitles.create_pneumatic_express.pneumatic_shoot": "Objet propulsé d'un tuyau",
+  "subtitles.create_pneumatic_express.pneumatic_whoosh": "Objet filant dans un tuyau",
+
+  "create_pneumatic_express.goggles.pipe_title": "Tuyau pneumatique",
+  "create_pneumatic_express.goggles.glass_pipe_title": "Tuyau pneumatique en verre",
+  "create_pneumatic_express.goggles.mode": "Mode: ",
+  "create_pneumatic_express.goggles.pressure": "Pression (Souffler)",
+  "create_pneumatic_express.goggles.vacuum": "Vide (Aspiration)",
+  "create_pneumatic_express.goggles.direction": "Direction: ",
+  "create_pneumatic_express.goggles.flow_speed": "Vitesse du flux: ",
+  "create_pneumatic_express.goggles.blocks_per_sec": "b/s",
+  "create_pneumatic_express.goggles.items_inside": "Objets à l'intérieur: ",
+  "create_pneumatic_express.goggles.status": "Statut: ",
+  "create_pneumatic_express.goggles.idle": "Au repos (pas de pression)",
+
+  "create_pneumatic_express.ponder.pneumatic_pump_transport.header": "Transport Pneumatique",
+  "create_pneumatic_express.ponder.pneumatic_pump_transport.text_1": "La pompe propulse l'air dans les tuyaux.",
+  "create_pneumatic_express.ponder.pneumatic_pump_transport.text_2": "L'arrière aspire les objets des coffres.",
+  "create_pneumatic_express.ponder.pneumatic_pump_transport.text_3": "Les objets filent selon la flèche de la pompe.",
+  "create_pneumatic_express.ponder.pneumatic_pump_transport.text_4": "À la sortie, ils entrent dans un coffre ou sont éjectés.",
+  "create_pneumatic_express.ponder.pneumatic_pump_transport.text_5": "L'embout ouvert aspire les objets au sol.",
+
+  "create_pneumatic_express.ponder.pneumatic_smart_pipe_sorting.header": "Tri par Tuyaux Intelligents",
+  "create_pneumatic_express.ponder.pneumatic_smart_pipe_sorting.text_1": "Les tuyaux intelligents trient les objets aux jonctions.",
+  "create_pneumatic_express.ponder.pneumatic_smart_pipe_sorting.text_2": "Les objets filtrés tournent dans leur branche.",
+  "create_pneumatic_express.ponder.pneumatic_smart_pipe_sorting.text_3": "Les autres objets continuent tout droit."
+}

@@ -1,0 +1,25 @@
+{
+  "pneumatic_suction": {
+    "category": "block",
+    "sounds": [
+      "minecraft:block/bubble_column/bubble_column_bubbles",
+      "minecraft:entity/breeze/inhale"
+    ],
+    "subtitle": "subtitles.create_pneumatic_express.pneumatic_suction"
+  },
+  "pneumatic_shoot": {
+    "category": "block",
+    "sounds": [
+      "minecraft:block/dispenser/dispense",
+      "minecraft:entity/breeze/shoot"
+    ],
+    "subtitle": "subtitles.create_pneumatic_express.pneumatic_shoot"
+  },
+  "pneumatic_whoosh": {
+    "category": "block",
+    "sounds": [
+      "minecraft:entity/breeze/wind_burst"
+    ],
+    "subtitle": "subtitles.create_pneumatic_express.pneumatic_whoosh"
+  }
+}

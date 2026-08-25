@@ -1,0 +1,60 @@
+plugins {
+    id 'eclipse'
+    id 'maven-publish'
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+    id 'org.spongepowered.mixin' version '0.7.+'
+}
+
+mixin {
+    add sourceSets.main, 'create_pneumatic_express.refmap.json'
+    config 'create_pneumatic_express.mixins.json'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+    copyIdeResources = true
+}
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.minecraftforge.net/' }
+    flatDir { dirs 'libs' }
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:1.20.1-${forge_version}"
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+    // The supplied Create 6.0.8 and its jarjar Ponder dependency are read-only inputs,
+    // extracted locally solely as compile-time dependencies.
+    compileOnly fg.deobf('local.create:create-1.20.1:6.0.8')
+    compileOnly fg.deobf('local.ponder:Ponder-Forge-1.20.1:1.0.91')
+    compileOnly fg.deobf('local.registrate:Registrate-MC1.20:1.3.3')
+}
+
+tasks.named('jar', Jar).configure {
+    from('LICENSE')
+    manifest {
+        attributes([
+            'Specification-Title': mod_id,
+            'Specification-Vendor': 'Covalscy',
+            'Specification-Version': '1',
+            'Implementation-Title': project.name,
+            'Implementation-Version': project.jar.archiveVersion,
+            'Implementation-Vendor': 'Covalscy',
+            'MixinConfigs': 'create_pneumatic_express.mixins.json'
+        ])
+    }
+}

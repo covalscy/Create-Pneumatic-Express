@@ -1,0 +1,30 @@
+{
+  "mod.create_pneumatic_express.name": "机械动力：气动快线 (Create: Pneumatic Express)",
+  "subtitles.create_pneumatic_express.pneumatic_suction": "气动管道吸入",
+  "subtitles.create_pneumatic_express.pneumatic_shoot": "物品从管道喷出",
+  "subtitles.create_pneumatic_express.pneumatic_whoosh": "物品在管道中穿梭",
+
+  "create_pneumatic_express.goggles.pipe_title": "气动流体管道",
+  "create_pneumatic_express.goggles.glass_pipe_title": "玻璃气动管道",
+  "create_pneumatic_express.goggles.mode": "模式: ",
+  "create_pneumatic_express.goggles.pressure": "增压 (吹送)",
+  "create_pneumatic_express.goggles.vacuum": "真空 (吸取)",
+  "create_pneumatic_express.goggles.direction": "气流方向: ",
+  "create_pneumatic_express.goggles.flow_speed": "气流速度: ",
+  "create_pneumatic_express.goggles.blocks_per_sec": "格/秒",
+  "create_pneumatic_express.goggles.items_inside": "内部物品: ",
+  "create_pneumatic_express.goggles.status": "状态: ",
+  "create_pneumatic_express.goggles.idle": "静止 (无气压)",
+
+  "create_pneumatic_express.ponder.pneumatic_pump_transport.header": "气动物品传输",
+  "create_pneumatic_express.ponder.pneumatic_pump_transport.text_1": "泵在管道中产生气流。",
+  "create_pneumatic_express.ponder.pneumatic_pump_transport.text_2": "泵后端自动从相邻容器抽取物品。",
+  "create_pneumatic_express.ponder.pneumatic_pump_transport.text_3": "物品顺着泵的箭头方向高速飞驰。",
+  "create_pneumatic_express.ponder.pneumatic_pump_transport.text_4": "出口处物品会存入容器或射入世界。",
+  "create_pneumatic_express.ponder.pneumatic_pump_transport.text_5": "开放的后端可吸取地面掉落物。",
+
+  "create_pneumatic_express.ponder.pneumatic_smart_pipe_sorting.header": "智能管道分拣",
+  "create_pneumatic_express.ponder.pneumatic_smart_pipe_sorting.text_1": "智能流体管道在交叉路口进行分拣。",
+  "create_pneumatic_express.ponder.pneumatic_smart_pipe_sorting.text_2": "匹配过滤器的物品优先拐入对应分支。",
+  "create_pneumatic_express.ponder.pneumatic_smart_pipe_sorting.text_3": "未匹配的物品直行至溢流口。"
+}
