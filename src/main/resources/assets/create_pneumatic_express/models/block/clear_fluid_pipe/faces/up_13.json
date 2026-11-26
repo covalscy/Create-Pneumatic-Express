@@ -1,0 +1,55 @@
+{
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "0": "create_pneumatic_express:block/clear_pipes_connected",
+    "particle": "block/glass"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        4,
+        4
+      ],
+      "to": [
+        12,
+        12,
+        12
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            8,
+            16,
+            4,
+            12
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "from": [
+        4.02,
+        4.02,
+        11.98
+      ],
+      "to": [
+        11.98,
+        11.98,
+        4.02
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            8,
+            12,
+            4,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

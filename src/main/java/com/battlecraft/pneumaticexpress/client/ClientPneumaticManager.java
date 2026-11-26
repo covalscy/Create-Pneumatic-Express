@@ -9,6 +9,7 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.*;
@@ -33,13 +34,23 @@ public class ClientPneumaticManager {
         if (existing != null) {
             existing.setItemStack(received.getItemStack());
             existing.setSpeed(received.getSpeed());
+            existing.setPrevMovementDirection(received.getPrevMovementDirection());
             existing.setMovementDirection(received.getMovementDirection());
             if (!existing.getCurrentPos().equals(received.getCurrentPos())) {
+                BlockPos expectedNext = existing.getCurrentPos().relative(received.getPrevMovementDirection());
+                if (expectedNext.equals(received.getCurrentPos()) && existing.getProgress() > 0.5f) {
+                    existing.setPrevProgress(existing.getProgress() - 1.0f);
+                } else {
+                    existing.setPrevProgress(received.getPrevProgress());
+                    existing.setTravelDistance(received.getTravelDistance());
+                    existing.setPrevTravelDistance(received.getTravelDistance());
+                }
                 existing.setCurrentPos(received.getCurrentPos());
-                existing.setPrevProgress(received.getPrevProgress());
                 existing.setProgress(received.getProgress());
             } else {
-                if (received.getProgress() >= 0.98f || Math.abs(existing.getProgress() - received.getProgress()) > 0.2f) {
+                if (received.getSpeed() <= 0.0f
+                        || received.getProgress() >= 0.98f
+                        || Math.abs(existing.getProgress() - received.getProgress()) > 0.2f) {
                     existing.setProgress(received.getProgress());
                     existing.setPrevProgress(received.getPrevProgress());
                 }
@@ -53,6 +64,21 @@ public class ClientPneumaticManager {
     public void removeItem(UUID id) {
         activeItems.remove(id);
         rebuildPosIndex();
+    }
+
+    public void onChunkUnload(ChunkPos chunkPos) {
+        boolean removed = activeItems.values().removeIf(item -> new ChunkPos(item.getCurrentPos()).equals(chunkPos));
+        if (removed) {
+            rebuildPosIndex();
+        }
+    }
+
+    public void clear() {
+        activeItems.clear();
+        itemsByPos.clear();
+        airflowsBySource.clear();
+        allAirflows.clear();
+        airflowByPipePos.clear();
     }
 
     public void syncAirflows(BlockPos sourcePos, List<PipeAirflowData> airflows) {
@@ -102,9 +128,14 @@ public class ClientPneumaticManager {
         Iterator<PneumaticItem> iterator = activeItems.values().iterator();
         while (iterator.hasNext()) {
             PneumaticItem item = iterator.next();
-            item.tick();
-            if (item.getProgress() >= 0.99f) {
-                item.setProgress(0.99f);
+            if (item.getProgress() < 0.99f) {
+                item.tick();
+                if (item.getProgress() > 0.99f) {
+                    item.setProgress(0.99f);
+                }
+            } else {
+                item.setPrevProgress(0.99f);
+                item.setPrevTravelDistance(item.getTravelDistance());
             }
         }
         rebuildPosIndex();

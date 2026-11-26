@@ -47,7 +47,7 @@ public class PneumaticPipeItemHandler implements IItemHandler {
         }
 
         PneumaticNetwork network = PneumaticNetworkManager.get().findNetworkForPipe(serverLevel, pipePos);
-        if (network == null) {
+        if (network == null || network.getSourceSpeedMagnitude() < 0.1f) {
             return stack;
         }
 
@@ -64,6 +64,7 @@ public class PneumaticPipeItemHandler implements IItemHandler {
         float speed = network.getEffectiveSpeed();
         PneumaticItem item = new PneumaticItem(UUID.randomUUID(), insertedStack, pipePos, flowDir, speed);
         network.addItem(item);
+        PneumaticNetworkManager.get().markDirty(serverLevel);
 
         serverLevel.playSound(null, pipePos, ModSounds.PNEUMATIC_SUCTION.get(), SoundSource.BLOCKS, 0.8f, 1.25f);
         CreatePneumaticExpress.LOGGER.info("[Pneumatics] Injected item {} via Chute/Funnel into pipe at {} flowing {}", insertedStack, pipePos, flowDir);

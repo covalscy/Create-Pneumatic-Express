@@ -1,0 +1,32 @@
+{
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "0": "create_pneumatic_express:block/frosted_pipes_connected",
+    "particle": "block/white_stained_glass"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        4,
+        4
+      ],
+      "to": [
+        12,
+        12,
+        12
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            12,
+            4,
+            8,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

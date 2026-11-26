@@ -1,9 +1,11 @@
 package com.battlecraft.pneumaticexpress.mixin;
 
+import com.battlecraft.pneumaticexpress.network.PneumaticNetwork;
+import com.battlecraft.pneumaticexpress.network.PneumaticNetworkManager;
 import com.simibubi.create.content.fluids.pipes.FluidPipeBlock;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -15,11 +17,15 @@ public class FluidPipeBlockMixin {
 
     @Inject(method = "onRemove", at = @At("HEAD"))
     private void createPneumatics$onRemove(BlockState state, Level world, BlockPos pos, BlockState newState, boolean isMoving, CallbackInfo ci) {
-        // Can be used if specific pipe caching needs notification
+        if (!world.isClientSide && world instanceof ServerLevel serverLevel
+                && state.getBlock() != newState.getBlock()
+                && !PneumaticNetwork.isPipeBlockState(newState)) {
+            PneumaticNetworkManager.get().dropItemsAtPipe(serverLevel, pos);
+        }
     }
 
     @Inject(method = "onPlace", at = @At("HEAD"))
     private void createPneumatics$onPlace(BlockState state, Level world, BlockPos pos, BlockState oldState, boolean isMoving, CallbackInfo ci) {
-        // Can be used if specific pipe caching needs notification
+        // Pipe topology is refreshed by PumpBlockEntityMixin
     }
 }

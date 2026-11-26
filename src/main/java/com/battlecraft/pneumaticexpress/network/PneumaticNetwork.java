@@ -23,6 +23,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.Containers;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
@@ -74,7 +75,170 @@ public class PneumaticNetwork {
         incomingItems.add(item);
     }
 
+    public void restoreItems(List<PneumaticItem> items) {
+        for (PneumaticItem item : items) {
+            if (item != null && !item.getItemStack().isEmpty()) {
+                activeItems.add(item);
+            }
+        }
+    }
+
+    public List<PneumaticItem> snapshotAllItems() {
+        List<PneumaticItem> snapshot = new ArrayList<>(activeItems.size() + incomingItems.size());
+        for (PneumaticItem item : activeItems) {
+            if (!item.getItemStack().isEmpty()) {
+                snapshot.add(item);
+            }
+        }
+        for (PneumaticItem item : incomingItems) {
+            if (!item.getItemStack().isEmpty()) {
+                snapshot.add(item);
+            }
+        }
+        return snapshot;
+    }
+
+    public boolean hasItems() {
+        return !activeItems.isEmpty() || !incomingItems.isEmpty();
+    }
+
+    public List<PipeAirflowData> getAirflowPointsSnapshot() {
+        return new ArrayList<>(airflowPoints);
+    }
+
+    private void drainIncoming(ServerLevel level) {
+        boolean added = false;
+        PneumaticItem incoming;
+        while ((incoming = incomingItems.poll()) != null) {
+            activeItems.add(incoming);
+            added = true;
+            if (level.isLoaded(incoming.getCurrentPos())) {
+                PacketDistributor.sendToPlayersTrackingChunk(level, new ChunkPos(incoming.getCurrentPos()),
+                        new SyncPneumaticItemPayload(incoming));
+            }
+        }
+        if (added) {
+            PneumaticNetworkManager.get().markDirty(level);
+        }
+    }
+
+    private void dropSingleItem(ServerLevel level, BlockPos dropPos, PneumaticItem item) {
+        if (!item.getItemStack().isEmpty() && level.isLoaded(dropPos)) {
+            Containers.dropItemStack(level, dropPos.getX() + 0.5, dropPos.getY() + 0.5, dropPos.getZ() + 0.5, item.getItemStack());
+        }
+        PacketDistributor.sendToPlayersTrackingChunk(level, new ChunkPos(item.getCurrentPos()),
+                new RemovePneumaticItemPayload(item.getId()));
+    }
+
+    public void dropAllItems(ServerLevel level) {
+        List<PneumaticItem> all = snapshotAllItems();
+        activeItems.clear();
+        incomingItems.clear();
+        for (PneumaticItem item : all) {
+            BlockPos dropPos = level.isLoaded(item.getCurrentPos()) ? item.getCurrentPos() : sourcePos;
+            dropSingleItem(level, dropPos, item);
+        }
+        if (!all.isEmpty()) {
+            PneumaticNetworkManager.get().markDirty(level);
+        }
+    }
+
+    public void dropItemsAt(ServerLevel level, BlockPos pos) {
+        boolean changed = false;
+        List<PneumaticItem> toDrop = new ArrayList<>();
+        for (PneumaticItem item : activeItems) {
+            if (pos.equals(item.getCurrentPos())) {
+                toDrop.add(item);
+            }
+        }
+        if (!toDrop.isEmpty()) {
+            activeItems.removeAll(toDrop);
+            for (PneumaticItem item : toDrop) {
+                dropSingleItem(level, pos, item);
+            }
+            changed = true;
+        }
+
+        Iterator<PneumaticItem> incomingIt = incomingItems.iterator();
+        while (incomingIt.hasNext()) {
+            PneumaticItem item = incomingIt.next();
+            if (pos.equals(item.getCurrentPos())) {
+                incomingIt.remove();
+                dropSingleItem(level, pos, item);
+                changed = true;
+            }
+        }
+
+        if (changed) {
+            PneumaticNetworkManager.get().markDirty(level);
+        }
+    }
+
+    public void onPausedTick(ServerLevel level) {
+        if (Math.abs(sourceSpeed) >= 0.1f || !airflowPoints.isEmpty() || !openInlets.isEmpty() || !openOutlets.isEmpty()) {
+            this.sourceSpeed = 0.0f;
+            airflowPoints.clear();
+            openInlets.clear();
+            openOutlets.clear();
+            PacketDistributor.sendToPlayersTrackingChunk(level, new ChunkPos(sourcePos),
+                    new SyncPipeAirflowPayload(sourcePos, Collections.emptyList()));
+        }
+
+        drainIncoming(level);
+        if (activeItems.isEmpty()) {
+            return;
+        }
+
+        tickCounter++;
+        boolean syncTick = (tickCounter % 20 == 0);
+        List<PneumaticItem> toRemove = new ArrayList<>();
+
+        for (PneumaticItem item : activeItems) {
+            item.setSpeed(0.0f);
+            item.setPrevProgress(item.getProgress());
+
+            if (level.isLoaded(item.getCurrentPos()) && !isPneumaticPipe(level, item.getCurrentPos())) {
+                dropSingleItem(level, item.getCurrentPos(), item);
+                toRemove.add(item);
+                continue;
+            }
+
+            if (syncTick && level.isLoaded(item.getCurrentPos())) {
+                PacketDistributor.sendToPlayersTrackingChunk(level, new ChunkPos(item.getCurrentPos()),
+                        new SyncPneumaticItemPayload(item));
+            }
+        }
+
+        if (!toRemove.isEmpty()) {
+            activeItems.removeAll(toRemove);
+            PneumaticNetworkManager.get().markDirty(level);
+        }
+    }
+
     public void updatePumpNetwork(Level level, PumpBlockEntity pump) {
+        if (!level.isLoaded(sourcePos)) {
+            return;
+        }
+
+        float newSpeed = pump.getSpeed();
+        if (Math.abs(newSpeed) < 0.1f) {
+            if (level instanceof ServerLevel serverLevel) {
+                onPausedTick(serverLevel);
+            }
+            return;
+        }
+
+        BlockState pumpState = pump.getBlockState();
+        if (!(pumpState.getBlock() instanceof PumpBlock)) {
+            pipeBlocks.clear();
+            pipeDistances.clear();
+            airflowPoints.clear();
+            openInlets.clear();
+            openOutlets.clear();
+            PneumaticNetworkManager.get().rebuildPipeIndex(level);
+            return;
+        }
+
         int prevPipeCount = pipeBlocks.size();
         int prevAirflowCount = airflowPoints.size();
 
@@ -84,18 +248,7 @@ public class PneumaticNetwork {
         openInlets.clear();
         openOutlets.clear();
 
-        this.sourceSpeed = pump.getSpeed();
-
-        if (Math.abs(sourceSpeed) < 0.1f) {
-            PneumaticNetworkManager.get().rebuildPipeIndex(level);
-            return;
-        }
-
-        BlockState pumpState = pump.getBlockState();
-        if (!(pumpState.getBlock() instanceof PumpBlock)) {
-            PneumaticNetworkManager.get().rebuildPipeIndex(level);
-            return;
-        }
+        this.sourceSpeed = newSpeed;
 
         Direction front = pumpState.getValue(PumpBlock.FACING);
         Direction dischargeDir = front;
@@ -111,7 +264,7 @@ public class PneumaticNetwork {
 
         // 1. Traverse Discharge branch strictly downstream (forward: +1, +2, +3... up to maxRange)
         BlockPos dischargeStart = sourcePos.relative(dischargeDir);
-        if (isPneumaticPipe(level, dischargeStart)) {
+        if (level.isLoaded(dischargeStart) && isPneumaticPipe(level, dischargeStart)) {
             Queue<BlockPos> queue = new LinkedList<>();
             pipeBlocks.add(dischargeStart);
             pipeDistances.put(dischargeStart, 1);
@@ -122,6 +275,7 @@ public class PneumaticNetwork {
 
             while (!queue.isEmpty() && pipeBlocks.size() < 128) {
                 BlockPos current = queue.poll();
+                if (!level.isLoaded(current)) continue;
                 int currentDist = pipeDistances.getOrDefault(current, 1);
                 if (currentDist >= maxRange) continue;
 
@@ -130,7 +284,7 @@ public class PneumaticNetwork {
                 for (Direction dir : Direction.values()) {
                     if (canPipeConnectInDirection(state, dir)) {
                         BlockPos neighbor = current.relative(dir);
-                        if (neighbor.equals(sourcePos)) continue;
+                        if (neighbor.equals(sourcePos) || !level.isLoaded(neighbor)) continue;
 
                         if (isPneumaticPipe(level, neighbor) && !pipeDistances.containsKey(neighbor)) {
                             pipeBlocks.add(neighbor);
@@ -148,7 +302,7 @@ public class PneumaticNetwork {
 
         // 2. Intake check: only suck from intake if intake face is NOT connected to a pipe (open air or chest)
         BlockPos intakePos = sourcePos.relative(intakeDir);
-        if (!isPneumaticPipe(level, intakePos)) {
+        if (level.isLoaded(intakePos) && !isPneumaticPipe(level, intakePos)) {
             openInlets.add(sourcePos);
             airflowPoints.add(new PipeAirflowData(
                     sourcePos,
@@ -162,13 +316,14 @@ public class PneumaticNetwork {
 
         // 3. Outlets and downstream internal debug vectors (ONLY spawn external particles if NOT a pipe!)
         for (BlockPos pos : pipeBlocks) {
+            if (!level.isLoaded(pos)) continue;
             BlockState state = level.getBlockState(pos);
             int dist = pipeDistances.getOrDefault(pos, 0);
 
             for (Direction dir : Direction.values()) {
                 if (canPipeConnectInDirection(state, dir)) {
                     BlockPos neighbor = pos.relative(dir);
-                    if (neighbor.equals(sourcePos)) continue;
+                    if (neighbor.equals(sourcePos) || !level.isLoaded(neighbor)) continue;
 
                     if (!isPneumaticPipe(level, neighbor)) {
                         if (pos.equals(sourcePos)) {
@@ -227,12 +382,7 @@ public class PneumaticNetwork {
             handleInlets(level, itemSpeed);
         }
 
-        PneumaticItem incoming;
-        while ((incoming = incomingItems.poll()) != null) {
-            activeItems.add(incoming);
-            PacketDistributor.sendToPlayersTrackingChunk(level, new ChunkPos(incoming.getCurrentPos()),
-                    new SyncPneumaticItemPayload(incoming));
-        }
+        drainIncoming(level);
 
         if (activeItems.isEmpty()) {
             return;
@@ -242,6 +392,16 @@ public class PneumaticNetwork {
         List<PneumaticItem> toRemove = new ArrayList<>();
 
         for (PneumaticItem item : activeItems) {
+            if (!level.isLoaded(item.getCurrentPos())) {
+                continue;
+            }
+
+            if (!isPneumaticPipe(level, item.getCurrentPos())) {
+                dropSingleItem(level, item.getCurrentPos(), item);
+                toRemove.add(item);
+                continue;
+            }
+
             item.setSpeed(itemSpeed);
             item.tick();
 
@@ -252,10 +412,16 @@ public class PneumaticNetwork {
 
             if (item.getProgress() >= 1.0f) {
                 BlockPos nextPos = item.getCurrentPos().relative(item.getMovementDirection());
+                if (!level.isLoaded(nextPos)) {
+                    item.setProgress(0.99f);
+                    item.setPrevProgress(0.99f);
+                    continue;
+                }
 
                 if (pipeBlocks.contains(nextPos)) {
                     Direction nextDir = pickNextDirection(level, nextPos, item.getMovementDirection(), item.getItemStack());
                     if (nextDir != null) {
+                        item.setPrevMovementDirection(item.getMovementDirection());
                         item.setCurrentPos(nextPos);
                         item.setPrevProgress(item.getPrevProgress() - 1.0f);
                         item.setProgress(item.getProgress() - 1.0f);
@@ -287,14 +453,14 @@ public class PneumaticNetwork {
         if (!toRemove.isEmpty()) {
             activeItems.removeAll(toRemove);
         }
+        PneumaticNetworkManager.get().markDirty(level);
     }
 
     private void handleInlets(ServerLevel level, float itemSpeed) {
         for (BlockPos pipePos : openInlets) {
-            if (!level.hasChunkAt(pipePos)) continue;
-
             Direction dir = pumpIntakeDir;
             BlockPos externalPos = pipePos.relative(dir);
+            if (!level.isLoaded(pipePos) || !level.isLoaded(externalPos)) continue;
             if (isPneumaticPipe(level, externalPos) || externalPos.equals(sourcePos)) continue;
 
             Vec3 nozzleFace = Vec3.atCenterOf(pipePos).add(
@@ -356,6 +522,10 @@ public class PneumaticNetwork {
     }
 
     private boolean handleOutlet(ServerLevel level, PneumaticItem item, BlockPos outletTargetPos) {
+        if (!level.isLoaded(outletTargetPos)) {
+            return false;
+        }
+
         Direction dir = item.getMovementDirection();
 
         // 1. Handover to downstream Pump network (Pump acts as directional relay / booster)
@@ -367,6 +537,7 @@ public class PneumaticNetwork {
                 float speed = downstream.getEffectiveSpeed();
                 PneumaticItem handedOver = new PneumaticItem(UUID.randomUUID(), item.getItemStack(), outletTargetPos, downstreamFlow, speed);
                 downstream.addItem(handedOver);
+                PneumaticNetworkManager.get().markDirty(level);
                 PacketDistributor.sendToPlayersTrackingChunk(level, new ChunkPos(item.getCurrentPos()),
                         new RemovePneumaticItemPayload(item.getId()));
                 return true;
@@ -393,6 +564,9 @@ public class PneumaticNetwork {
                 return false;
             }
         } else {
+            if (isPneumaticPipe(level, outletTargetPos)) {
+                return false;
+            }
             if (targetState.isAir() || !targetState.isSolid()) {
                 ejectItem(level, item, dir);
                 PacketDistributor.sendToPlayersTrackingChunk(level, new ChunkPos(item.getCurrentPos()),
@@ -439,6 +613,7 @@ public class PneumaticNetwork {
 
             if (canPipeConnectInDirection(state, d)) {
                 BlockPos next = pos.relative(d);
+                if (!level.isLoaded(next)) continue;
                 boolean isValidFlow = false;
 
                 if (pipeBlocks.contains(next)) {
@@ -495,6 +670,9 @@ public class PneumaticNetwork {
     }
 
     public Direction getFlowDirectionAt(Level level, BlockPos pos, Direction insertionSide, ItemStack stack) {
+        if (!level.isLoaded(pos)) {
+            return null;
+        }
         Direction incoming = insertionSide != null ? insertionSide.getOpposite() : Direction.UP;
         Direction picked = pickNextDirection(level, pos, incoming, stack);
         if (picked != null) {
@@ -511,7 +689,7 @@ public class PneumaticNetwork {
         for (Direction d : Direction.values()) {
             if (canPipeConnectInDirection(state, d)) {
                 BlockPos next = pos.relative(d);
-                if (pipeDistances.getOrDefault(next, 0) > currentDist) return d;
+                if (level.isLoaded(next) && pipeDistances.getOrDefault(next, 0) > currentDist) return d;
             }
         }
         return null;
@@ -540,11 +718,7 @@ public class PneumaticNetwork {
         return false;
     }
 
-    public static boolean isPneumaticPipe(Level level, BlockPos pos) {
-        if (isPipeCarryingFluid(level, pos)) {
-            return false;
-        }
-        BlockState state = level.getBlockState(pos);
+    public static boolean isPipeBlockState(BlockState state) {
         return state.getBlock() instanceof FluidPipeBlock
                 || state.getBlock() instanceof EncasedPipeBlock
                 || state.getBlock() instanceof GlassFluidPipeBlock
@@ -553,6 +727,13 @@ public class PneumaticNetwork {
                 || state.getBlock() instanceof AxisPipeBlock
                 || state.getBlock() instanceof IAxisPipe
                 || state.getBlock() instanceof PumpBlock;
+    }
+
+    public static boolean isPneumaticPipe(Level level, BlockPos pos) {
+        if (!level.isLoaded(pos) || isPipeCarryingFluid(level, pos)) {
+            return false;
+        }
+        return isPipeBlockState(level.getBlockState(pos));
     }
 
     public static boolean canPipeConnectInDirection(BlockState state, Direction direction) {

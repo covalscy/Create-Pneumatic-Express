@@ -1,5 +1,6 @@
 package com.battlecraft.pneumaticexpress.client;
 
+import com.battlecraft.pneumaticexpress.block.TransparentFluidPipeBlock;
 import com.battlecraft.pneumaticexpress.transport.PneumaticItem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -12,15 +13,27 @@ import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import org.joml.Quaternionf;
 
 import java.util.Collection;
 
 public class PneumaticItemRenderer {
+
+    private static Quaternionf directionRotation(Direction dir) {
+        if (dir == Direction.UP) {
+            return new Quaternionf().rotationX(0.0f);
+        }
+        if (dir == Direction.DOWN) {
+            return new Quaternionf().rotationX((float) Math.PI);
+        }
+        return new Quaternionf().rotationY((float) Math.toRadians(dir.toYRot()));
+    }
 
     public static void renderAllItems(RenderLevelStageEvent event) {
         Collection<PneumaticItem> items = ClientPneumaticManager.get().getAllActiveItems();
@@ -36,34 +49,41 @@ public class PneumaticItemRenderer {
         Vec3 view = camera.getPosition();
         PoseStack ms = event.getPoseStack();
         float partialTicks = event.getPartialTick().getGameTimeDeltaPartialTick(false);
+        boolean renderedAny = false;
 
         for (PneumaticItem item : items) {
             if (item.getItemStack().isEmpty()) continue;
 
             Vec3 worldPos = item.getInterpolatedPosition(partialTicks);
-            BlockPos currentPos = BlockPos.containing(worldPos);
-            BlockState state = level.getBlockState(currentPos);
+            BlockPos renderPos = BlockPos.containing(worldPos);
+            BlockState state = level.getBlockState(renderPos);
+            BlockState pipeState = level.getBlockState(item.getCurrentPos());
 
-            // Optimization: Only render items inside glass pipes or open air (entering/exiting)
+            // Optimization: Only render items inside glass/transparent pipes or open air (entering/exiting)
             // Skip rendering inside opaque copper pipes, encased pipes, pumps, or solid blocks
-            if (!(state.getBlock() instanceof GlassFluidPipeBlock) && !state.isAir()) {
+            boolean visiblePipe = state.getBlock() instanceof GlassFluidPipeBlock
+                    || state.getBlock() instanceof TransparentFluidPipeBlock
+                    || pipeState.getBlock() instanceof GlassFluidPipeBlock
+                    || pipeState.getBlock() instanceof TransparentFluidPipeBlock;
+            if (!visiblePipe && !state.isAir()) {
                 continue;
             }
 
             ms.pushPose();
             ms.translate(worldPos.x - view.x, worldPos.y - view.y, worldPos.z - view.z);
 
-            // Rotate according to pipe movement direction
+            // Smoothly interpolate pipe heading across straight runs and 90-degree corners
+            float p = Mth.clamp(item.getPrevProgress() + (item.getProgress() - item.getPrevProgress()) * partialTicks, 0.0f, 1.0f);
+            Direction prevDir = item.getPrevMovementDirection();
             Direction dir = item.getMovementDirection();
-            if (dir.getAxis() == Direction.Axis.Y) {
-                ms.mulPose(Axis.XP.rotationDegrees(dir == Direction.UP ? 0 : 180));
+            if (prevDir == dir) {
+                ms.mulPose(directionRotation(dir));
             } else {
-                ms.mulPose(Axis.YP.rotationDegrees(dir.toYRot()));
+                ms.mulPose(directionRotation(prevDir).slerp(directionRotation(dir), p));
             }
 
-            // Multi-axis gentle aerodynamic tumbling
-            float p = item.getPrevProgress() + (item.getProgress() - item.getPrevProgress()) * partialTicks;
-            float continuousDistance = currentPos.getX() + currentPos.getY() + currentPos.getZ() + p;
+            // Continuous aerodynamic tumbling based on monotonic distance traveled
+            float continuousDistance = item.getInterpolatedTravelDistance(partialTicks);
 
             // Unique phase offset per item UUID for realistic individual variation
             int seed = Math.abs(item.getId().hashCode() % 360);
@@ -79,7 +99,8 @@ public class PneumaticItemRenderer {
             // Scale to fit snug inside the pipe bore without clipping
             ms.scale(0.35f, 0.35f, 0.35f);
 
-            int light = LevelRenderer.getLightColor(level, currentPos);
+            int light = LevelRenderer.getLightColor(level, renderPos);
+            renderedAny = true;
 
             itemRenderer.renderStatic(
                     item.getItemStack(),
@@ -93,6 +114,10 @@ public class PneumaticItemRenderer {
             );
 
             ms.popPose();
+        }
+
+        if (renderedAny) {
+            buffer.endBatch();
         }
     }
 }

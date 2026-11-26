@@ -1,0 +1,1156 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "up": "false",
+        "south": "false",
+        "north": "false",
+        "east": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/up_0"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "south": "false",
+        "north": "false",
+        "east": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/up_1"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "south": "false",
+        "north": "false",
+        "east": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/up_2"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "south": "false",
+        "north": "false",
+        "east": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/up_3"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "south": "false",
+        "north": "true",
+        "east": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/up_4"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "south": "false",
+        "north": "true",
+        "east": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/up_5"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "south": "false",
+        "north": "true",
+        "east": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/up_6"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "south": "false",
+        "north": "true",
+        "east": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/up_7"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "south": "true",
+        "north": "false",
+        "east": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/up_8"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "south": "true",
+        "north": "false",
+        "east": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/up_9"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "south": "true",
+        "north": "false",
+        "east": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/up_10"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "south": "true",
+        "north": "false",
+        "east": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/up_11"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "south": "true",
+        "north": "true",
+        "east": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/up_12"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "south": "true",
+        "north": "true",
+        "east": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/up_13"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "south": "true",
+        "north": "true",
+        "east": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/up_14"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "south": "true",
+        "north": "true",
+        "east": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/up_15"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "false",
+        "north": "false",
+        "east": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/down_0"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "false",
+        "north": "false",
+        "east": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/down_1"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "false",
+        "north": "false",
+        "east": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/down_2"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "false",
+        "north": "false",
+        "east": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/down_3"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "false",
+        "north": "true",
+        "east": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/down_4"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "false",
+        "north": "true",
+        "east": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/down_5"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "false",
+        "north": "true",
+        "east": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/down_6"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "false",
+        "north": "true",
+        "east": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/down_7"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "true",
+        "north": "false",
+        "east": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/down_8"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "true",
+        "north": "false",
+        "east": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/down_9"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "true",
+        "north": "false",
+        "east": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/down_10"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "true",
+        "north": "false",
+        "east": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/down_11"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "true",
+        "north": "true",
+        "east": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/down_12"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "true",
+        "north": "true",
+        "east": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/down_13"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "true",
+        "north": "true",
+        "east": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/down_14"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "true",
+        "north": "true",
+        "east": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/down_15"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "false",
+        "down": "false",
+        "south": "false",
+        "north": "false"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/east_0"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "false",
+        "down": "false",
+        "south": "false",
+        "north": "true"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/east_1"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "false",
+        "down": "false",
+        "south": "true",
+        "north": "false"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/east_2"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "false",
+        "down": "false",
+        "south": "true",
+        "north": "true"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/east_3"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "false",
+        "down": "true",
+        "south": "false",
+        "north": "false"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/east_4"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "false",
+        "down": "true",
+        "south": "false",
+        "north": "true"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/east_5"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "false",
+        "down": "true",
+        "south": "true",
+        "north": "false"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/east_6"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "false",
+        "down": "true",
+        "south": "true",
+        "north": "true"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/east_7"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "true",
+        "down": "false",
+        "south": "false",
+        "north": "false"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/east_8"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "true",
+        "down": "false",
+        "south": "false",
+        "north": "true"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/east_9"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "true",
+        "down": "false",
+        "south": "true",
+        "north": "false"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/east_10"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "true",
+        "down": "false",
+        "south": "true",
+        "north": "true"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/east_11"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "true",
+        "down": "true",
+        "south": "false",
+        "north": "false"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/east_12"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "true",
+        "down": "true",
+        "south": "false",
+        "north": "true"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/east_13"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "true",
+        "down": "true",
+        "south": "true",
+        "north": "false"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/east_14"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "true",
+        "down": "true",
+        "south": "true",
+        "north": "true"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/east_15"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "false",
+        "down": "false",
+        "south": "false",
+        "north": "false"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/west_0"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "false",
+        "down": "false",
+        "south": "false",
+        "north": "true"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/west_1"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "false",
+        "down": "false",
+        "south": "true",
+        "north": "false"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/west_2"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "false",
+        "down": "false",
+        "south": "true",
+        "north": "true"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/west_3"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "false",
+        "down": "true",
+        "south": "false",
+        "north": "false"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/west_4"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "false",
+        "down": "true",
+        "south": "false",
+        "north": "true"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/west_5"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "false",
+        "down": "true",
+        "south": "true",
+        "north": "false"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/west_6"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "false",
+        "down": "true",
+        "south": "true",
+        "north": "true"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/west_7"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "true",
+        "down": "false",
+        "south": "false",
+        "north": "false"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/west_8"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "true",
+        "down": "false",
+        "south": "false",
+        "north": "true"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/west_9"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "true",
+        "down": "false",
+        "south": "true",
+        "north": "false"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/west_10"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "true",
+        "down": "false",
+        "south": "true",
+        "north": "true"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/west_11"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "true",
+        "down": "true",
+        "south": "false",
+        "north": "false"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/west_12"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "true",
+        "down": "true",
+        "south": "false",
+        "north": "true"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/west_13"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "true",
+        "down": "true",
+        "south": "true",
+        "north": "false"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/west_14"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "true",
+        "down": "true",
+        "south": "true",
+        "north": "true"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/west_15"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "up": "false",
+        "down": "false",
+        "east": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/north_0"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "up": "false",
+        "down": "false",
+        "east": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/north_1"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "up": "false",
+        "down": "false",
+        "east": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/north_2"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "up": "false",
+        "down": "false",
+        "east": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/north_3"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "up": "false",
+        "down": "true",
+        "east": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/north_4"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "up": "false",
+        "down": "true",
+        "east": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/north_5"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "up": "false",
+        "down": "true",
+        "east": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/north_6"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "up": "false",
+        "down": "true",
+        "east": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/north_7"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "up": "true",
+        "down": "false",
+        "east": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/north_8"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "up": "true",
+        "down": "false",
+        "east": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/north_9"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "up": "true",
+        "down": "false",
+        "east": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/north_10"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "up": "true",
+        "down": "false",
+        "east": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/north_11"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "up": "true",
+        "down": "true",
+        "east": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/north_12"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "up": "true",
+        "down": "true",
+        "east": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/north_13"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "up": "true",
+        "down": "true",
+        "east": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/north_14"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "up": "true",
+        "down": "true",
+        "east": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/north_15"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "false",
+        "down": "false",
+        "east": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/south_0"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "false",
+        "down": "false",
+        "east": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/south_1"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "false",
+        "down": "false",
+        "east": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/south_2"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "false",
+        "down": "false",
+        "east": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/south_3"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "false",
+        "down": "true",
+        "east": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/south_4"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "false",
+        "down": "true",
+        "east": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/south_5"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "false",
+        "down": "true",
+        "east": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/south_6"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "false",
+        "down": "true",
+        "east": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/south_7"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "true",
+        "down": "false",
+        "east": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/south_8"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "true",
+        "down": "false",
+        "east": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/south_9"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "true",
+        "down": "false",
+        "east": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/south_10"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "true",
+        "down": "false",
+        "east": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/south_11"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "true",
+        "down": "true",
+        "east": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/south_12"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "true",
+        "down": "true",
+        "east": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/south_13"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "true",
+        "down": "true",
+        "east": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/south_14"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "true",
+        "down": "true",
+        "east": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "create_pneumatic_express:block/transparent_fluid_pipe/faces/south_15"
+      }
+    }
+  ]
+}
