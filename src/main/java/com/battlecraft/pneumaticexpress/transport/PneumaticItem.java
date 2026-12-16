@@ -125,7 +125,7 @@ public class PneumaticItem {
     public void tick() {
         this.prevProgress = this.progress;
         this.prevTravelDistance = this.travelDistance;
-        if (this.speed > 0.0f && this.progress < 0.99f) {
+        if (this.speed > 0.0f && this.progress < 1.0f) {
             this.progress += this.speed;
             this.travelDistance += this.speed;
         }

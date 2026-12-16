@@ -56,6 +56,8 @@ public class PneumaticsPonderScenes {
         CreateSceneBuilder scene = new CreateSceneBuilder(builder);
         scene.title("pneumatic_pump_transport", "Pneumatic Item Transport");
         scene.configureBasePlate(0, 0, 5);
+        scene.addInstruction(s -> s.getWorld().setBounds(
+                new net.minecraft.world.level.levelgen.structure.BoundingBox(0, 0, 0, 4, 2, 4)));
         scene.world().showSection(util.select().layer(0), Direction.UP);
         scene.idle(5);
 
@@ -215,6 +217,8 @@ public class PneumaticsPonderScenes {
         CreateSceneBuilder scene = new CreateSceneBuilder(builder);
         scene.title("pneumatic_smart_pipe_sorting", "Smart Pipe Sorting");
         scene.configureBasePlate(0, 0, 6);
+        scene.addInstruction(s -> s.getWorld().setBounds(
+                new net.minecraft.world.level.levelgen.structure.BoundingBox(0, 0, 0, 5, 2, 5)));
         scene.world().showSection(util.select().layer(0), Direction.UP);
         scene.idle(5);
 

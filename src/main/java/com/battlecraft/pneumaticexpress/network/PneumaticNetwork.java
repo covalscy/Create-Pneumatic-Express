@@ -405,21 +405,17 @@ public class PneumaticNetwork {
             item.setSpeed(itemSpeed);
             item.tick();
 
-            if (syncTick) {
-                PacketDistributor.sendToPlayersTrackingChunk(level, new ChunkPos(item.getCurrentPos()),
-                        new SyncPneumaticItemPayload(item));
-            }
-
+            boolean syncedThisTick = false;
             if (item.getProgress() >= 1.0f) {
                 BlockPos nextPos = item.getCurrentPos().relative(item.getMovementDirection());
                 if (!level.isLoaded(nextPos)) {
                     item.setProgress(0.99f);
                     item.setPrevProgress(0.99f);
-                    continue;
-                }
-
-                if (pipeBlocks.contains(nextPos)) {
-                    Direction nextDir = pickNextDirection(level, nextPos, item.getMovementDirection(), item.getItemStack());
+                    item.setSpeed(0.0f);
+                } else {
+                    Direction nextDir = pipeBlocks.contains(nextPos)
+                            ? pickNextDirection(level, nextPos, item.getMovementDirection(), item.getItemStack())
+                            : null;
                     if (nextDir != null) {
                         item.setPrevMovementDirection(item.getMovementDirection());
                         item.setCurrentPos(nextPos);
@@ -429,24 +425,21 @@ public class PneumaticNetwork {
                         // Send instant sync on block transition/turn for buttery smooth rendering
                         PacketDistributor.sendToPlayersTrackingChunk(level, new ChunkPos(nextPos),
                                 new SyncPneumaticItemPayload(item));
-                    } else {
-                        boolean handedOver = handleOutlet(level, item, nextPos);
-                        if (handedOver) {
-                            toRemove.add(item);
-                        } else {
-                            item.setProgress(0.99f);
-                            item.setPrevProgress(0.99f);
-                        }
-                    }
-                } else {
-                    boolean depositedOrEjected = handleOutlet(level, item, nextPos);
-                    if (depositedOrEjected) {
+                        syncedThisTick = true;
+                    } else if (handleOutlet(level, item, nextPos)) {
                         toRemove.add(item);
+                        continue;
                     } else {
                         item.setProgress(0.99f);
                         item.setPrevProgress(0.99f);
+                        item.setSpeed(0.0f);
                     }
                 }
+            }
+
+            if (!syncedThisTick && syncTick) {
+                PacketDistributor.sendToPlayersTrackingChunk(level, new ChunkPos(item.getCurrentPos()),
+                        new SyncPneumaticItemPayload(item));
             }
         }
 
